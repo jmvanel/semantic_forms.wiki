@@ -40,7 +40,7 @@ When finished editing, the SAVE button updates the database.
 ### Creating a new resource of some RDF type
 
 Once you've uploaded an ontology, you can paste a class URI in the "create instance" field , and the inferred form for the class will be displayed.
-You can also select in the nearby pulldown menu one a the pre-defined classes (G=FOAF classes, etc).
+You can also select in the nearby pulldown menu one a the pre-defined classes (FOAF classes, etc).
 
 Literal (string) fields are entered according to their data type ( plain string, number, date, ... ).
 And resource fields (semantic links) are entered either by:
