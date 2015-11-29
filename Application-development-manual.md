@@ -9,7 +9,7 @@ A form specification allows to:
 - specify which RDF properties will be displayed for which OWL class
 - specify details of how a property will be displayed for edition ( currently, use DBPedia lookup )
 
-Here is a example of a form specification that is loaded by program
+Here is an example of a form specification that is loaded by program
 
     deductions.runtime.sparql_cache.PopulateRDFCache
 It says "for foaf:Person, for an empty form (creation form), use only there properties in this order" : 
