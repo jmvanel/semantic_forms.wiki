@@ -1,12 +1,14 @@
 ## Introduction
 Semantic_forms is both a generic semantic web navigation and annotation application,
-and a framework to build business applications centered on forms (input and display only).
-All data and data model (ontologies) leverage on W3C's semantic web recommandations. 
+and a framework to build business applications centered on forms (input or read only).
+All data, all and data model (ontologies) leverage on W3C's semantic web recommandations:
+https://en.wikipedia.org/wiki/Semantic_Web
 
-Regarding the implementation, Semantic_forms leverages on Jena TDB, Play! Framework and Scala.
+Regarding the implementation, Semantic_forms leverages on Jena TDB, the Play! Framework and Scala.
 
-Semantic_forms is fonctional out the box, once you've built it from sources.
-You can navigate in your RDF (Turtle, Json-LD) data loaded in Jena TDB as easily as navigating FOAF profiles on internet, or mixing both.
+Semantic_forms is fonctional out the box, once you've built it from sources. No need to install separately a database or other components.
+You can navigate in your RDF data (Turtle, Json-LD) loaded in Jena TDB as easily as navigating FOAF profiles on internet, or mixing both.
+Semantic_forms is like the dbPedia pages (e.g. http://dbPedia.org/resource/Cycas), and where one can also edit all  fields, and load any data, including data models and forms.
 
 The code and how to build from sources is here : 
 https://github.com/jmvanel/semantic_forms/tree/master/scala/forms_play
@@ -29,7 +31,10 @@ http://dbpedia.org/resource/Bobby_Bland
 There are some starting points in the input field "URI to display", click on the triangle on the right.
 
 ## Loading semantic data
-The next main thing to understand for using the app is that navigating and displaying a downloadable URI,  also loads it into the Jena TDB database. And then, downloaded data is used for all application's purposes: displaying triples, forms, labels (from rdfs:label and other predicates), searching, ...
+The next main thing to understand for using the application is that navigating and displaying a downloadable URI,  also loads it into the Jena TDB database. And then, downloaded data is used for all application's purposes: displaying triples, forms, labels (from rdfs:label and other predicates), searching, ...
+Typically, these downloadable URI are:
+- FOAF profile personal profiles
+- dbpedia.org entries
 
 ### The RDF cache and database
 
@@ -45,18 +50,18 @@ http://212.47.232.171:9111/tools
      
 ## Editing
 ### Editing existing data
-When displaying a subject URI, click on the link near "Properties for" to display an input form for this URI.
+When displaying a subject URI, click on the link right after "Properties for" to display an input form for this URI.
 You can modify any triple, create multiple values with "+" button.
 When finished editing, the SAVE button updates the database.
 
 ### Creating a new resource of some RDF type
 
 Once you've uploaded an ontology, you can paste a class URI in the "create instance" field , and the inferred form for the class will be displayed.
-You can also select in the nearby pulldown menu one a the pre-defined classes (FOAF classes, etc).
-Try looking for an RDF class in LOV or Swoogle search engines, and dragging and drop dropping it in the  "create instance" field, exemple d'n'd this URL for creating a biological Species :
+You can also select in the nearby pulldown menu one of the pre-defined classes (FOAF classes, etc).
+Try looking for an RDF class in LOV or Swoogle search engines, and dragging and drop dropping it in the  "create instance" field; for exemple drag'n'drop this URL for creating a biological Species :
 http://dbpedia.org/ontology/Species
 
-CAUTION: by default many useful ontologies are pre-loaded, like dbPedia ontology  (see in 
+NOTE: by default many useful ontologies are pre-loaded, like dbPedia ontology (see in 
 [README](https://github.com/jmvanel/semantic_forms/tree/master/scala/forms_play#updading-rdf-content)
  to load more ). In the case were the ontology is not pre-loaded, you can load it like any data from its URL/URI, as explained above in [Navigating](#navigating) .
 
@@ -68,4 +73,4 @@ Resource fields (semantic links) are entered either by:
 - entering any string, that will be added in the database as an URI, with spaces replaced by underscores; the rdf:type of this new URI is set according to the ontologies in database (upon saving the form).
 
 Pay attention to the fields marked with "dbpedia completion", like competences and point of interest. There, one types a few letters, and it is completed with relevant concepts from Wikipedia.
-CAUTION: the completion widget works only on Firefox, not Chrome(Chromium).
+CAUTION: the completion widget works only on Firefox, not Chrome(Chromium) nor Opera nor Android.
