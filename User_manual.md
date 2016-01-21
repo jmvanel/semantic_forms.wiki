@@ -1,10 +1,10 @@
 ## Introduction
 Semantic_forms is both a generic semantic web navigation and annotation application,
 and a framework to build business applications centered on forms (input or read only).
-All data, all and data model (ontologies) leverage on W3C's semantic web recommandations:
+All data, and all data models (ontologies) leverage on W3C's semantic web recommandations:
 https://en.wikipedia.org/wiki/Semantic_Web
 
-Regarding the implementation, Semantic_forms leverages on Jena TDB, the Play! Framework and Scala.
+Regarding the implementation, Semantic_forms leverages on Jena TDB, the Play! Framework, Scala and Banana-RDF.
 
 Semantic_forms is fonctional out the box, once you've built it from sources. No need to install separately a database or other components.
 You can navigate in your RDF data (Turtle, Json-LD) loaded in Jena TDB as easily as navigating FOAF profiles on internet, or mixing both.
@@ -35,6 +35,7 @@ The next main thing to understand for using the application is that navigating a
 Typically, these downloadable URI are:
 - FOAF profile personal profiles
 - dbpedia.org entries
+- URL's from a LDP container (linked Data Platform)
 
 ### The RDF cache and database
 
