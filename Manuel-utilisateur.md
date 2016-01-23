@@ -22,38 +22,38 @@ Coller dans le champ "URI pour afficher" un URI téléchargeable, disons \<U1\>,
 ```turtle
 <U1>? P? O.
 ```
-comme application web DBPedia se fait.
+comme l'application web DBPedia le fait aussi.
 Ensuite, vous pouvez naviguer à partir de liens en liens, aussi comme DBPedia.
 
-Essayez de faire glisser et déposer cet URI dans le champ "URI pour afficher":
+Essayez de glisser / déposer cet URI dans le champ "URI pour afficher":
 http://dbpedia.org/resource/Bobby_Bland
 
-Il ya quelques points de départ dans le champ de saisie "URI pour afficher", cliquez sur le triangle sur la droite.
+Il y a quelques points de départ dans le champ de saisie "URI pour afficher", cliquez sur le triangle sur la droite.
 
 ## Chargement de données sémantique
-La prochaine chose principale à comprendre pour l'utilisation de l'application est que la navigation et l'affichage d'un URI téléchargeable, charge également dans la base de données Jena TDB. Et puis, données téléchargées est utilisé pour les besoins de toutes les applications: triples affichage, les formulaires, les étiquettes (de rdfs: étiquettes et autres prédicats), recherche, ...
-Typiquement, téléchargeable ces URI sont:
-- Les profils personnels de profil FOAF
-- Entrées de dbpedia.org
-- URL d'un conteneur LDP (liée Data Platform)
+La prochaine chose principale à comprendre pour l'utilisation de l'application est que la navigation et l'affichage d'un URI téléchargeable, charge également dans la base de données Jena TDB. Et alors, les données téléchargées sont utilisées pour tous les usages de l'applications: affichage des triplets, des formulaires, des libellés (à partir de rdfs:label et autres prédicats), recherche, ...
+Typiquement, ces URI téléchargeables sont:
+- des profils personnels FOAF
+- des Entrées de dbpedia.org
+- l'URL d'un conteneur LDP (Linked Data Platform)
 
 ### Le cache et la base de données RDF
 
 La base de données Jena TDB agit comme un cache pour les données RDF Internet, ce qui signifie:
 
 - Afficher la deuxième fois est beaucoup plus rapide;
-- En tenant compte des en-têtes HTTP, les données peuvent être rechargées si la source distante est modifié
+- En tenant compte des en-têtes HTTP, les données peuvent être rechargées si la source distante est modifiée
 
-L'intérieur de la base de données RDF (SPARQL), les triples téléchargés à partir URI \ <U1 \> sont chargés dans un graphe nommé dont le nom est aussi \ <U1 \>.
+A l'intérieur de la base de données RDF (SPARQL), les triplets téléchargés à partir de l'URI \<U1\> sont chargés dans un graphe nommé dont le nom est aussi \<U1\>.
 
-Vous pouvez avoir un regard sur les graphes nommés de la page ici dans le sandbox d'outils:
+Vous pouvez avoir une vue sur les graphes nommés dans la page "outils", ici dans le sandbox :
 http://212.47.232.171:9111/tools
      
 ## Édition
 ### Modification des données existantes
-Lors de l'affichage d'un objet URI, cliquez sur le lien à droite après "Propriétés" pour afficher un formulaire de saisie pour cette URI.
-Vous pouvez modifier toute triple, créer plusieurs valeurs avec le bouton "+".
-Lorsque vous avez terminé l'édition, le bouton Save met à jour la base de données.
+Lors de l'affichage d'un objet URI, cliquez sur le lien à droite après "Propriétés" pour afficher un formulaire de saisie pour cet URI.
+Vous pouvez modifier n'importe quel triplet, et créer plusieurs valeurs avec le bouton "+".
+Lorsque vous avez terminé l'édition, le bouton SAUVER met à jour la base de données.
 
 ### Création d'une nouvelle ressource d'un certain type RDF
 
