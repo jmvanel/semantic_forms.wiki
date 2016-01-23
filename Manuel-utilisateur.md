@@ -1,27 +1,27 @@
 ## Introduction
-Semantic_forms est à la fois un système de navigation web sémantique générique et l'application de l'annotation,
-et un cadre pour construire des applications d'entreprise centrées sur les formes (entrée ou lecture seule).
-Toutes les données et tous les modèles de données (ontologies) levier sur les recommandations du Web sémantique du W3C:
+Semantic_forms est une application générique à la fois de navigation du web sémantique et d'annotation,
+et un cadriciel (framework) pour construire des applications d'entreprise centrées sur les formulaires (entrée ou lecture seule).
+Toutes les données et tous les modèles de données (ontologies) s'appuient sur les recommandations du Web sémantique du W3C:
 https://en.wikipedia.org/wiki/Semantic_Web
 
-En ce qui concerne la mise en œuvre, Semantic_forms tire parti de Jena TDB, le jeu! Cadre, Scala et Banana-RDF.
+En ce qui concerne la mise en œuvre, Semantic_forms tire parti de Jena TDB, de Play! Framework, Scala et Banana-RDF.
 
-Semantic_forms est fonctionnelle sur la boîte, une fois que vous avez construit à partir de sources. Pas besoin d'installer séparément une base de données ou d'autres composants.
-Vous pouvez naviguer dans vos données RDF (Turtle, JSON-LD) chargés à Jena TDB aussi facilement que la navigation profils FOAF sur internet, ou mélanger les deux.
-Semantic_forms est comme les pages de DBPedia (par exemple http://dbPedia.org/resource/Cycas), et où l'on peut également modifier tous les domaines, et de charger toutes les données, y compris des modèles de données et des formes.
+Semantic_forms est fonctionnel en sortant de la boîte, une fois que vous l'avez construit à partir des sources. Pas besoin d'installer séparément une base de données ou d'autres composants.
+Vous pouvez naviguer dans vos données RDF (Turtle, JSON-LD) chargées dans la base locale Jena TDB aussi facilement que dans les profils FOAF sur Internet, ou mélanger les deux.
+Semantic_forms ressembleaux pages de DBPedia (par exemple http://dbPedia.org/resource/Cycas), et où l'on peut aussi modifier tous les champs, et charger n'importe quelles données du LOD, y compris des modèles de données et des formulaires.
 
-Le code et la façon de construire à partir de sources est ici:
+Le code et la façon de construire à partir de sources sont ici:
 https://github.com/jmvanel/semantic_forms/tree/master/scala/forms_play
 
 Un bac à sable est ici:
 http://212.47.232.171:9111/
 
 ## Naviguer
-Coller dans le champ "URI pour afficher" un URI téléchargeable, disons \ <U1 \>, que ce soit un dbpedia ou profil FOAF, ou une ontologie, affiche les triplets
+Coller dans le champ "URI pour afficher" un URI téléchargeable, disons \<U1\>, que ce soit un dbpedia ou profil FOAF, ou une ontologie, affiche les triplets
 
-`` `tortue
+```turtle
 <U1>? P? O.
-`` `
+```
 comme application web DBPedia se fait.
 Ensuite, vous pouvez naviguer à partir de liens en liens, aussi comme DBPedia.
 
