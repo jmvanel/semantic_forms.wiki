@@ -57,21 +57,21 @@ Lorsque vous avez terminé l'édition, le bouton SAUVER met à jour la base de d
 
 ### Création d'une nouvelle ressource d'un certain type RDF
 
-Une fois que vous avez téléchargé une ontologie, vous pouvez coller une classe URI dans le champ "créer une instance", et la forme inférée pour la classe sera affiché.
-Vous pouvez également sélectionner dans le menu déroulant à proximité de l'une des classes pré-définies (les classes FOAF, etc).
-Essayez de regarder pour une classe RDF dans les moteurs de recherche ou LOV Swoogle, et en faisant glisser et déposez le laisser tomber dans le champ "créer une instance"; glisser-déposer pour exemple cette URL pour créer une espèce biologique:
+Une fois que vous avez téléchargé une ontologie, vous pouvez coller une classe URI dans le champ "créer une instance", appuyer sur le bouton "Créer", et le formulaire inféré pour la classe sera affiché.
+Vous pouvez également sélectionner dans le menu déroulant à proximité l'une des classes pré-définies (les classes FOAF, etc).
+Essayez de chercher une classe RDF dans les moteurs de recherche LOV ou Swoogle, et de le glisser / déposer dans le champ "créer une instance"; glisser-déposer par exemple cette URL pour créer une espèce biologique:
 http://dbpedia.org/ontology/Species
 
-REMARQUE: par défaut de nombreuses ontologies utiles sont pré-chargés, comme DBPedia ontologie (voir
+REMARQUE: par défaut de nombreuses ontologies utiles sont pré-chargées, comme l'ontologie DBPedia (voir
 [README](https://github.com/jmvanel/semantic_forms/tree/master/scala/forms_play#updading-rdf-content)
- de charger plus). Dans le cas était l'ontologie est pas pré-chargé, vous pouvez le charger comme des données à partir de son URL / URI, comme expliqué ci-dessus dans [Navigation] (# navigation).
+ pour en pré-charger plus). Dans le cas où l'ontologie ne serait pas pré-chargée, vous pouvez la charger comme les données à partir de son URL, comme expliqué ci-dessus dans [Navigation](#navigation).
 
-(String) champs littérales sont entrés en fonction de leur type de données (chaîne plaine, numéro, date, ...) avec HTML5 champs d'entrée conforme. Le bouton "EDIT" à proximité ouvre une fenêtre pour entrer un texte de plusieurs lignes.
+Les champs littéraux (chaînes de caractères) sont entrés en fonction de leur type de données (chaîne simple, nombre, date, ...) avec des champs d'entrée conformes à HTML5. Le bouton "EDIT" à proximité ouvre une fenêtre pour entrer un texte de plusieurs lignes.
 
-Champs de ressources (liens sémantiques) sont inscrits soit par:
-- Coller un URI d'ailleurs,
-- Le choix d'une valeur possible URI qui est proposé à proximité du champ, et qui a été déduite de rdfs: range et rdf: triplets de type,
-- Entrer dans toute chaîne, qui sera ajouté dans la base de données comme un URI, avec des espaces par des underscores remplacés; rdf: type de cette nouvelle URI est définie selon les ontologies dans la base de données (sur l'enregistrement du formulaire).
+Champs de resources (liens sémantiques) sont saisis soit par:
+- Coller un URI venant d'ailleurs,
+- choix d'une valeur possible qui est proposée à proximité du champ, et qui a été déduite des triplets rdfs:range et rdf:type,
+- Entrer n'importe quelle chaîne, qui sera ajoutée dans la base de données comme un URI, avec des espaces  remplacés par des soulignés; le rdf:type de cette nouvelle URI est défini selon les ontologies dans la base de données (lors de l'enregistrement du formulaire).
 
-Faites attention aux champs marqués d'un "dbpedia achèvement», comme les compétences et les points d'intérêt. Là, on tape quelques lettres, et il est complété par les concepts pertinents de Wikipedia.
-ATTENTION: le widget d'achèvement ne fonctionne que sur Firefox, Chrome pas (chrome), ni opéra, ni Android.
+Remarquez les champs marqués avec "complétion dbPedia», comme compétences et points d'intérêt. Là, on tape quelques lettres, etc'est complété par les concepts pertinents de Wikipedia (en anglais).
+ATTENTION: la complétion ne fonctionne que sur Firefox,  pas Chrome, ni Opéra, ni Android.
