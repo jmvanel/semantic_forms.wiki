@@ -69,9 +69,12 @@ NOTE: by default many useful ontologies are pre-loaded, like dbPedia ontology (s
 Literal (string) fields are entered according to their data type ( plain string, number, date, ... ) with HTML5 compliant input fields . The "EDIT" button nearby opens a popup window for entering a multi-line text.
 
 Resource fields (semantic links) are entered either by:
-- pasting an URI from elsewhere,
-- choosing a possible URI value that is proposed near the field, and that has been inferred from rdfs:range and rdf:type triples,
-- entering any string, that will be added in the database as an URI, with spaces replaced by underscores; the rdf:type of this new URI is set according to the ontologies in database (upon saving the form).
+
+1. choosing a possible URI value that is proposed near the field, and that has been inferred from rdfs:range and rdf:type triples,
+1. pasting an URI from elsewhere,
+1. entering any string, that will be added in the database as an URI, with spaces replaced by underscores; the rdf:type of this new URI is set according to the ontologies in database (upon saving the form).
+
+Option 3 creates a new resource in the database that may already exist; better look first in pulldown menu for an already existing resource.
 
 Pay attention to the fields marked with "dbpedia completion", like competences and point of interest. There, one types a few letters, and it is completed with relevant concepts from Wikipedia.
 CAUTION: the completion widget works only on Firefox, not Chrome(Chromium) nor Opera nor Android.
