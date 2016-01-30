@@ -69,9 +69,12 @@ REMARQUE: par défaut de nombreuses ontologies utiles sont pré-chargées, comme
 Les champs littéraux (chaînes de caractères) sont entrés en fonction de leur type de données (chaîne simple, nombre, date, ...) avec des champs d'entrée conformes à HTML5. Le bouton "EDIT" à proximité ouvre une fenêtre pour entrer un texte de plusieurs lignes.
 
 Champs de resources (liens sémantiques) sont saisis soit par:
-- Coller un URI venant d'ailleurs,
-- choix d'une valeur possible qui est proposée à proximité du champ, et qui a été déduite des triplets rdfs:range et rdf:type,
-- Entrer n'importe quelle chaîne, qui sera ajoutée dans la base de données comme un URI, avec des espaces  remplacés par des soulignés; le rdf:type de cette nouvelle URI est défini selon les ontologies dans la base de données (lors de l'enregistrement du formulaire).
+
+1. choix d'une valeur possible qui est proposée à proximité du champ, et qui a été déduite des triplets rdfs:range et rdf:type,
+1. Coller un URI venant d'ailleurs,
+1. Entrer n'importe quelle chaîne, qui sera ajoutée dans la base de données comme un URI, avec des espaces  remplacés par des soulignés; le rdf:type de cette nouvelle URI est défini selon les ontologies dans la base de données (lors de l'enregistrement du formulaire).
+
+L'option 3 crée une nouvelle ressource dans la base de données, qui peut déjà exister; il vaut mieux regarder d'abord dans le menu déroulant pour une ressource déjà existante.
 
 Remarquez les champs marqués avec "complétion dbPedia», comme compétences et points d'intérêt. Là, on tape quelques lettres, etc'est complété par les concepts pertinents de Wikipedia (en anglais).
 ATTENTION: la complétion ne fonctionne que sur Firefox,  pas Chrome, ni Opéra, ni Android.
