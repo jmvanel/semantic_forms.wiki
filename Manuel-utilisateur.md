@@ -31,7 +31,9 @@ http://dbpedia.org/resource/Bobby_Bland
 Il y a quelques points de départ dans le champ de saisie "URI pour afficher", cliquez sur le triangle sur la droite.
 
 ## Chargement de données sémantique
-La prochaine chose principale à comprendre pour l'utilisation de l'application est que la navigation et l'affichage d'un URI téléchargeable, charge également dans la base de données Jena TDB. Et alors, les données téléchargées sont utilisées pour tous les usages de l'applications: affichage des triplets, des formulaires, des libellés (à partir de rdfs:label et autres prédicats), recherche, ...
+La chose principale à comprendre pour l'utilisation de l'application est que la navigation et l'affichage d'un URI téléchargeable, charge également dans la base de données Jena TDB. Et alors, les données téléchargées sont utilisées pour tous les usages de l'applications: affichage des triplets, des formulaires, des libellés (à partir de rdfs:label et autres prédicats), recherche, ...
+Ainsi, au fur et à mesure de la navigation, on se fait sa propre sélection de l'Internet des données.
+
 Typiquement, ces URI téléchargeables sont:
 - des profils personnels FOAF
 - des Entrées de dbpedia.org
@@ -48,7 +50,14 @@ A l'intérieur de la base de données RDF (SPARQL), les triplets téléchargés 
 
 Vous pouvez avoir une vue sur les graphes nommés dans la page "outils", ici dans le sandbox :
 http://212.47.232.171:9111/tools
-     
+
+### Avertissement sur l'usage
+
+Si vous voulez juste naviguer sur une source de données, par exemple dbPedia.org, sans vouloir enrichir la base commune avec les URL parcourus, s'il vous plait n'utilisez pas semantic_forms.
+Vous pouvez naviguer à peu près de la même façon sur dbPedia.org lui-même.
+ 
+De plus, il y a actuellement un **bug de dépassement de capacité mémoire** qui arrête l'application après quelquies dizaines de chargements d'URL.
+
 ## Édition
 ### Modification des données existantes
 Lors de l'affichage d'un objet URI, cliquez sur le lien à droite après "Propriétés" pour afficher un formulaire de saisie pour cet URI.
