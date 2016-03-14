@@ -6,9 +6,9 @@ https://en.wikipedia.org/wiki/Semantic_Web
 
 En ce qui concerne la mise en œuvre, Semantic_forms tire parti de Jena TDB, de Play! Framework, Scala et Banana-RDF.
 
-Semantic_forms est fonctionnel en sortant de la boîte, une fois que vous l'avez construit à partir des sources. Pas besoin d'installer séparément une base de données ou d'autres composants.
+Semantic_forms est fonctionnel en sortant de la boîte, une fois qu'on a dézippé le [logiciel](https://github.com/jmvanel/semantic_forms/releases), ou qu'on l'a construit à partir des sources. Pas besoin d'installer séparément une base de données ou d'autres composants.
 Vous pouvez naviguer dans vos données RDF (Turtle, JSON-LD) chargées dans la base locale Jena TDB aussi facilement que dans les profils FOAF sur Internet, ou mélanger les deux.
-Semantic_forms ressembleaux pages de DBPedia (par exemple http://dbPedia.org/resource/Cycas), et où l'on peut aussi modifier tous les champs, et charger n'importe quelles données du LOD, y compris des modèles de données et des formulaires.
+Semantic_forms ressemble aux pages de DBPedia (par exemple http://dbPedia.org/resource/Cycas), et où l'on peut aussi modifier tous les champs, et charger n'importe quelles données du LOD, y compris des modèles de données et des formulaires.
 
 Le code et la façon de construire à partir de sources sont ici:
 https://github.com/jmvanel/semantic_forms/tree/master/scala/forms_play
