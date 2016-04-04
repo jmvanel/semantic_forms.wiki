@@ -36,7 +36,7 @@ Ainsi, au fur et à mesure de la navigation, on se fait sa propre sélection de 
 
 Typiquement, ces URI téléchargeables sont:
 - des profils personnels FOAF
-- des Entrées de dbpedia.org
+- des entrées de dbpedia.org
 - l'URL d'un conteneur LDP (Linked Data Platform)
 
 ### Le cache et la base de données RDF
@@ -55,20 +55,20 @@ http://212.47.232.171:9111/tools
 
 Si vous voulez juste naviguer sur une source de données, par exemple dbPedia.org, sans vouloir enrichir la base commune avec les URL parcourus, s'il vous plait n'utilisez pas semantic_forms.
 Vous pouvez naviguer à peu près de la même façon sur dbPedia.org lui-même.
- 
-De plus, il y a actuellement un **bug de dépassement de capacité mémoire** qui arrête l'application après quelquies dizaines de chargements d'URL.
 
 ## Édition
 ### Modification des données existantes
-Lors de l'affichage d'un objet URI, cliquez sur le lien à droite après "Propriétés" pour afficher un formulaire de saisie pour cet URI.
+Lors de l'affichage d'un objet par son URI, cliquez sur le lien à droite après "Propriétés" pour afficher un formulaire de saisie pour cet URI.
 Vous pouvez modifier n'importe quel triplet, et créer plusieurs valeurs avec le bouton "+".
 Lorsque vous avez terminé l'édition, le bouton SAUVER met à jour la base de données.
 
+ATTENTION: il n'y a pas de vérification que des données entrées pourraient être perdues si on appuie sur autre chose que le bouton SAUVER.
+
 ### Création d'une nouvelle ressource d'un certain type RDF
 
-Une fois que vous avez téléchargé une ontologie, vous pouvez coller une classe URI dans le champ "créer une instance", appuyer sur le bouton "Créer", et le formulaire inféré pour la classe sera affiché.
+Une fois que vous avez téléchargé une ontologie, vous pouvez coller l'URI d'une classe dans le champ "créer une instance", appuyer sur le bouton "Créer", et le formulaire inféré pour la classe sera affiché.
 Vous pouvez également sélectionner dans le menu déroulant à proximité l'une des classes pré-définies (les classes FOAF, etc).
-Essayez de chercher une classe RDF dans les moteurs de recherche LOV ou Swoogle, et de le glisser / déposer dans le champ "créer une instance"; glisser-déposer par exemple cette URL pour créer une espèce biologique:
+Essayez de chercher une classe RDF dans les moteurs de recherche LOV ou Swoogle, et de le glisser / déposer dans le champ "créer une instance". Par exemple glisser-déposer cette URL pour créer une espèce biologique:
 http://dbpedia.org/ontology/Species
 
 REMARQUE: par défaut de nombreuses ontologies utiles sont pré-chargées, comme l'ontologie DBPedia (voir
@@ -79,11 +79,11 @@ Les champs littéraux (chaînes de caractères) sont entrés en fonction de leur
 
 Champs de resources (liens sémantiques) sont saisis soit par:
 
-1. choix d'une valeur possible qui est proposée à proximité du champ, et qui a été déduite des triplets rdfs:range et rdf:type,
+1. le choix d'une valeur possible par menu déroulant, et qui a été déduite des triplets rdfs:range et rdf:type,
 1. Coller un URI venant d'ailleurs,
 1. Entrer n'importe quelle chaîne, qui sera ajoutée dans la base de données comme un URI, avec des espaces  remplacés par des soulignés; le rdf:type de cette nouvelle URI est défini selon les ontologies dans la base de données (lors de l'enregistrement du formulaire).
 
-L'option 3 crée une nouvelle ressource dans la base de données, qui peut déjà exister; il vaut mieux regarder d'abord dans le menu déroulant pour une ressource déjà existante.
+L'option 3 crée une nouvelle ressource dans la base de données, qui peut déjà exister; il vaut mieux regarder d'abord dans le menu déroulant pour entrer une ressource déjà existante.
 
-Remarquez les champs marqués avec "complétion dbPedia», comme compétences et points d'intérêt. Là, on tape quelques lettres, etc'est complété par les concepts pertinents de Wikipedia (en anglais).
-ATTENTION: la complétion ne fonctionne que sur Firefox,  pas Chrome, ni Opéra, ni Android.
+Remarquez les champs marqués avec "complétion dbPedia», comme compétences et points d'intérêt. Là, on tape quelques lettres, et c'est complété par les concepts pertinents de Wikipedia (en anglais).
+La complétion ne fonctionne sur Firefox, Chrome, Opéra, et Android.
