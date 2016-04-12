@@ -4,6 +4,10 @@ et un cadriciel (framework) pour construire des applications d'entreprise centr�
 Toutes les données et tous les modèles de données (ontologies) s'appuient sur les recommandations du Web sémantique du W3C:
 https://en.wikipedia.org/wiki/Semantic_Web
 
+Un bac à sable est ici:
+http://212.47.232.171:9111/
+
+### La techniques sous-jacente
 En ce qui concerne la mise en œuvre, Semantic_forms tire parti de Jena TDB, de Play! Framework, Scala et Banana-RDF.
 
 Semantic_forms est fonctionnel en sortant de la boîte, une fois qu'on a dézippé le [logiciel](https://github.com/jmvanel/semantic_forms/releases), ou qu'on l'a construit à partir des sources. Pas besoin d'installer séparément une base de données ou d'autres composants.
@@ -13,31 +17,31 @@ Semantic_forms ressemble aux pages de DBPedia (par exemple http://dbPedia.org/re
 Le code et la façon de construire à partir de sources sont ici:
 https://github.com/jmvanel/semantic_forms/tree/master/scala/forms_play
 
-Un bac à sable est ici:
-http://212.47.232.171:9111/
-
 ## Naviguer
-Coller dans le champ "URI pour afficher" un URI téléchargeable, disons \<U1\>, que ce soit un dbpedia ou profil FOAF, ou une ontologie, affiche les triplets
+Essayez de glisser / déposer cet URI dans le champ "URI pour afficher":
+http://dbpedia.org/resource/Bobby_Bland
+
+Vous allez voir des paires propriété-valeur au sujet de ce chanteur, Bobby Bland.
+Cela constitue autant de triplets sujet-propriété-valeur, qui sont l'essence du Web Sémantique.
+
+D'une manière générale, coller dans le champ "URI pour afficher" un URI téléchargeable, disons \<U1\>, que ce soit un dbpedia ou profil FOAF, ou une ontologie, affiche les triplets
 
 ```turtle
-<U1>? P? O.
+<U1> ?P ?O.
 ```
 comme l'application web DBPedia le fait aussi.
 Ensuite, vous pouvez naviguer à partir de liens en liens, aussi comme DBPedia.
 
-Essayez de glisser / déposer cet URI dans le champ "URI pour afficher":
-http://dbpedia.org/resource/Bobby_Bland
-
 Il y a quelques points de départ dans le champ de saisie "URI pour afficher", cliquez sur le triangle sur la droite.
 
-## Chargement de données sémantique
-La chose principale à comprendre pour l'utilisation de l'application est que la navigation et l'affichage d'un URI téléchargeable, charge également dans la base de données Jena TDB. Et alors, les données téléchargées sont utilisées pour tous les usages de l'applications: affichage des triplets, des formulaires, des libellés (à partir de rdfs:label et autres prédicats), recherche, ...
-Ainsi, au fur et à mesure de la navigation, on se fait sa propre sélection de l'Internet des données.
-
-Typiquement, ces URI téléchargeables sont:
+## Chargement de données sémantiques
+Il s'agit d'URL (URI) qui contiennent non pas du contenu destiné à la visualisation directe (HTML), mais des triplets. Typiquement, ces URI téléchargeables sont:
 - des profils personnels FOAF
 - des entrées de dbpedia.org
 - l'URL d'un conteneur LDP (Linked Data Platform)
+
+La chose principale à comprendre pour l'utilisation de l'application est que la navigation et l'affichage d'un URI téléchargeable, charge également dans la base de données Jena TDB. Et alors, les données téléchargées sont utilisées pour tous les usages de l'applications: affichage des triplets, des formulaires, des libellés (à partir de rdfs:label et autres prédicats), recherche, ...
+Ainsi, au fur et à mesure de la navigation, on se fait sa propre sélection de l'Internet des données.
 
 ### Le cache et la base de données RDF
 
