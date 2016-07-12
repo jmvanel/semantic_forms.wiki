@@ -1,13 +1,24 @@
 
 # Customize generic application
 
+The operations to create an application with the semantic_forms web framework are described below in the logical order.
+
 ## Create specific ontology
+
+An ontology (RDF vocabulary) can be created with any tool:
+
+- with Protégé ontology editor
+- in Turtle with a text editor an syntax coloring (Vim, gedit, ...)
+
+We don't have yet the ability within semantic_forms to create or edit an RDF vocabulary; this related to issue #24 
+https://github.com/jmvanel/semantic_forms/issues/24
+
 ## Create specific form specification
-By default, a form generated in semantic\_forms contains all the available RDF properties for given OWL class, for an empty form (creation form). For an pre-filled form (modification form), the form contains all the available RDF triples in the triple batabase. 
+By default, an automatic form generated in semantic\_forms contains all the available RDF properties for given OWL class, for a creation form. For an pre-filled form (modification form), the form contains all the available RDF triples in the triple database.
 
 A form specification allows to:
-- specify which RDF properties will be displayed for which OWL class
-- specify details of how a property will be displayed for edition ( currently, use DBPedia lookup )
+- specify which RDF properties, and in in which order, will be displayed for which OWL class
+- specify details of how a property will be displayed for edition ( mainly, use DBPedia lookup )
 
 Here is an example of a form specification that is loaded by program
 
@@ -28,12 +39,39 @@ It says "for foaf:Person, for an empty form (creation form), use only there prop
 	cco:expertise
   ) .
 ````
-
 See https://github.com/jmvanel/semantic_forms/blob/master/scala/forms/form_specs/foaf.form.ttl for the complete file.
 
+As you can see, a form specification basically is an ordered list of RDF properties.
+A form specification has an URI that is used in the /form web service.
+It is stored in the SPARQL database.
+
+We don't have yet the ability within semantic_forms to create or edit a form specification; this is related to issues : 
+https://github.com/jmvanel/semantic_forms/issues/28
+https://github.com/jmvanel/semantic_forms/issues/22
+
 ## Add specific pages
+### Client side with SF Web services API
+The most flexible way is to use the /form web service.
+Here is an example of a web page using JavaScript to call the /form web service:
+http://ldp.virtual-assembly.org:9111/assets/example1.html
+
+The HTML + JS source code is here:
+https://github.com/jmvanel/semantic_forms/blob/master/scala/forms_play/public/example1.html
+
+Here is a fragment of JavaScript in this page:
+```JavaScript
+// Edition: give URI instance (FOAF profile), and form specification URI
+		loadForm(
+			'/form?displayuri=' + encodeURIComponent( 'http://jmvanel.free.fr/jmv.rdf#me' ) +
+			'&formuri=' + encodeURIComponent( 'http://deductions-software.com/ontologies/forms#personForm' ) +
+			'&Edit=yes',
+			'edit' );
+```
+
 ###   Using Play HTML templates
 ###   Using plain Scala XHTML templates
-###   client side with SF Web services API
+
 
 # Customizing the form generator
+Look at the code in the package deductions.runtime.html .
+
