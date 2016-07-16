@@ -68,9 +68,11 @@ Here is a fragment of JavaScript in this page:
 			'edit' );
 ```
 
-###   Using Play HTML templates
-###   Using plain Scala XHTML templates
+###   Using (X)HTML templates
 
+Using plain Scala XHTML templates, or Play! style templates, it is possible to call the method corresponding to  the /form web service: ApplicationFacade's method htmlFormElemJustFields() .
+
+https://github.com/jmvanel/semantic_forms/blob/master/scala/forms/src/main/scala/deductions/runtime/services/ApplicationFacade.scala#L32
 
 # Customizing the form generator
 Look at the code in the package deductions.runtime.html .
