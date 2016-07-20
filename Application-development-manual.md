@@ -4,11 +4,19 @@
 The operations to create an application with the semantic_forms web framework are described below in the logical order.
 
 ## Create specific ontology
+The ontologies are to be stored in the database. Just like any data, they are managed by the 
+[semantic cache](https://github.com/jmvanel/semantic_forms/wiki/User_manual#the-rdf-cache-and-database).
+
+They can be loaded either by the top page field in the generic application
+( see [navigating](https://github.com/jmvanel/semantic_forms/wiki/User_manual#navigating) and
+[loading semantic data](https://github.com/jmvanel/semantic_forms/wiki/User_manual#loading-semantic-data)
+), 
+or offline by the `tdb.tdbloader` Jena utility (see [database administration](https://github.com/jmvanel/semantic_forms/blob/master/scala/forms_play/README.md#database-administration)).
 
 An ontology (RDF vocabulary) can be created with any tool:
 
 - with Protégé ontology editor
-- in Turtle with a text editor an syntax coloring (Vim, gedit, ...)
+- in Turtle with a text editor and syntax coloring (Vim, gedit, ...)
 
 We don't have yet the ability within semantic_forms to create or edit an RDF vocabulary; this related to issue #24 
 https://github.com/jmvanel/semantic_forms/issues/24
@@ -48,6 +56,9 @@ It is stored in the SPARQL database.
 We don't have yet the ability within semantic_forms to create or edit a form specification; this is related to issues : 
 https://github.com/jmvanel/semantic_forms/issues/28
 https://github.com/jmvanel/semantic_forms/issues/22
+
+However, there is a useful utility that writes a skeleton of a form specification from a given OWL class:
+[FormSpecificationsFromVocabApp](https://github.com/jmvanel/semantic_forms/blob/master/scala/forms/src/main/scala/deductions/runtime/abstract_syntax/FormSpecificationsFromVocab.scala)
 
 ## Add specific pages
 ### Client side with SF Web services API
