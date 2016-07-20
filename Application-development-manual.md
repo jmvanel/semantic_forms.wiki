@@ -62,9 +62,17 @@ However, there is a useful utility that writes a skeleton of a form specificatio
 
 ## Add specific pages
 ### Client side with SF Web services API
-The most flexible way is to use the /form web service.
-Here is an example of a web page using JavaScript to call the /form web service:
+It is possible to create applications from the zip release, without recompiling the Play! application.
+Two services are used for this: `/form` and `/files`.
+
+The `/form` web service is the most flexible way to generate forms within the layout of your application pages.
+Here is an example of a web page using JavaScript to call the 3 different variants of the /form web service:
 http://ldp.virtual-assembly.org:9111/assets/example1.html
+There a 3 variants:
+
+- Display existing data about a subject URI
+- Create a new instance of a given OWL class
+- Modify (edit) existing data
 
 The HTML + JS source code is here:
 https://github.com/jmvanel/semantic_forms/blob/master/scala/forms_play/public/example1.html
@@ -78,6 +86,8 @@ Here is a fragment of JavaScript in this page:
 			'&Edit=yes',
 			'edit' );
 ```
+
+The service `/files` allows to deploy static files in local `files/` directory and sub-diretories. This is where you will deploy your specific application files like example1.html above. The files are served like Apache does: dynamically added files, even during runtime, are served.    
 
 ###   Using (X)HTML templates
 
