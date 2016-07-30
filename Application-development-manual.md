@@ -1,7 +1,12 @@
 
 # Customize generic application
 
-The operations to create an application with the semantic_forms web framework are described below in the logical order.
+The operations to create a business application with the semantic_forms web framework are described below in the logical order.
+
+We remind that the generic application is perfectly usable out of the box, see [[User_manual]]. However, it is better to preload common RDF vocabularies and related form specifications and I18N translations, see: [preloading-rdf-content](https://github.com/jmvanel/semantic_forms/tree/master/scala/forms_play#preloading-rdf-content) .
+
+The more basic README information (run locally from sources or from distribution, setting a IDE project, RDF and Lucene database administration) is here:
+https://github.com/jmvanel/semantic_forms/tree/master/scala/forms_play#play-framework-implementations
 
 ## Create specific ontology
 The ontologies are to be stored in the database. Just like any data, they are managed by the 
