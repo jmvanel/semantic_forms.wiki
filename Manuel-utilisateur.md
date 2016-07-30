@@ -7,6 +7,18 @@ https://en.wikipedia.org/wiki/Semantic_Web
 Un bac à sable est ici:
 http://212.47.232.171:9111/
 
+### Usages possibles
+
+Les usages peuvent être personnels (via la distribution zip qui est une application web), ou collective lorsque hébergé sur un serveur. Avec seulement les modèles par défaut et les formulaires associés, ces usages sont possibles:
+
+-     gestionnaire de contacts,
+-     gestionnaire de projets,
+-     moteur de blog,
+-     gestionnaire de notes,
+-     ...
+
+On peut créer son profil FOAF (pour l'héberger en statique ailleurs ou le visualiser dans l'application), naviguer sur le Web de données en gardant trace, ou tout type de gestion de données structurées.
+
 ### La techniques sous-jacente
 En ce qui concerne la mise en œuvre, Semantic_forms tire parti de Jena TDB, de Play! Framework, Scala et Banana-RDF.
 
