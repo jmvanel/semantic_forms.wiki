@@ -1,20 +1,31 @@
 ## Introduction
 Semantic_forms is both a generic semantic web navigation and annotation application,
-and a framework to build business applications centered on forms (input or read only).
-All data, and all data models (ontologies) leverage on W3C's semantic web recommandations:
+and a framework to build business applications centered on forms (input forms or read only).
+All data, and all data models (ontologies) leverage on W3C's semantic web recommendations:
 https://en.wikipedia.org/wiki/Semantic_Web
 
 Regarding the implementation, Semantic_forms leverages on Jena TDB, the Play! Framework, Scala and Banana-RDF.
 
-Semantic_forms is fonctional out the box, once you've built it from sources. No need to install separately a database or other components.
-You can navigate in your RDF data (Turtle, Json-LD) loaded in Jena TDB as easily as navigating FOAF profiles on internet, or mixing both.
-Semantic_forms is like the dbPedia pages (e.g. http://dbPedia.org/resource/Cycas), and where one can also edit all  fields, and load any data, including data models and forms.
+Semantic_forms is functional out the box, once you've built it from sources. No need to install separately a database or other components.
+You can navigate in your RDF data (Turtle, Json-LD, RDF/XML) loaded in Jena TDB as easily as navigating FOAF profiles on Internet, or mixing both.
+Semantic_forms is like the dbPedia pages (e.g. http://dbPedia.org/resource/Cycas), but where one can also edit all  fields, and load data from anywhere, including data models (RDF vocabularies) and forms.
 
 The code and how to build from sources is here : 
 https://github.com/jmvanel/semantic_forms/tree/master/scala/forms_play
 
 A sandbox is here:
 http://212.47.232.171:9111/
+
+## Possible usages
+The usages can be personal (via the zip distribution that is a web application), or collective when hosted on a server.
+With only the default models and related forms, the usages are possible:
+- contact manager,
+- project manager,
+- blog engine,
+- notes manager,
+- ...
+
+It allows to create one's FOAF profile, navigate on the Web of Data and keeping track, or any structured data management.
 
 ## Navigating
 Pasting into the field "URI to display" a downloadable URI, say \<U1\>, be it a dbpedia , or FOAF profile, or an ontology, displays the triples
