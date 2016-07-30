@@ -7,6 +7,8 @@ https://en.wikipedia.org/wiki/Semantic_Web
 Un bac à sable est ici:
 http://212.47.232.171:9111/
 
+On peut aussi télécharger la distribution et lancer l'application web sur sa machine, voir:
+[obtaining-the-zipped-application](https://github.com/jmvanel/semantic_forms/tree/master/scala/forms_play#obtaining-the-zipped-application)
 ### Usages possibles
 
 Les usages peuvent être personnels (via la distribution zip qui est une application web), ou collective lorsque hébergé sur un serveur. Avec seulement les modèles par défaut et les formulaires associés, ces usages sont possibles:
