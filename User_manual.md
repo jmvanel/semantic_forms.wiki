@@ -1,3 +1,5 @@
+[Manuel utilisateur en Français](Manuel-utilisateur)
+
 ## Introduction
 Semantic_forms is both a generic semantic web navigation and annotation application,
 and a framework to build business applications centered on forms (input forms or read only).
@@ -26,6 +28,14 @@ With only the default models and related forms, the usages are possible:
 - ...
 
 It allows to create one's FOAF profile, navigate on the Web of Data and keeping track, or any structured data management.
+
+## Authentication and accounts
+Before doing anything, you must be authenticated and / or register with a user name and a password.
+
+NOTE: at the moment there is no email associated with the account.
+However, the user name *can be* your email, preceded by mailto: , thus turned into an URL.
+
+**WARNING**  you must choose a user name that is an **absolute URI** (such as `u:uu`). Some things will not work with a relative URI (like `blah` or `/ble`).
 
 ## Navigating
 Pasting into the field "URI to display" a downloadable URI, say \<U1\>, be it a dbpedia , or FOAF profile, or an ontology, displays the triples
