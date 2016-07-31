@@ -1,3 +1,5 @@
+[User Manual in english](User_manual)
+
 ## Introduction
 Semantic_forms est une application générique à la fois de navigation du web sémantique et d'annotation,
 et un cadriciel (framework) pour construire des applications d'entreprise centrées sur les formulaires (entrée ou lecture seule).
@@ -9,6 +11,7 @@ http://212.47.232.171:9111/
 
 On peut aussi télécharger la distribution et lancer l'application web sur sa machine, voir:
 [obtaining-the-zipped-application](https://github.com/jmvanel/semantic_forms/tree/master/scala/forms_play#obtaining-the-zipped-application)
+
 ### Usages possibles
 
 Les usages peuvent être personnels (via la distribution zip qui est une application web), ou collective lorsque hébergé sur un serveur. Avec seulement les modèles par défaut et les formulaires associés, ces usages sont possibles:
@@ -30,6 +33,14 @@ Semantic_forms ressemble aux pages de DBPedia (par exemple http://dbPedia.org/re
 
 Le code et la façon de construire à partir de sources sont ici:
 https://github.com/jmvanel/semantic_forms/tree/master/scala/forms_play
+
+## Authentification et comptes
+Avant de faire quoi que ce soit, il faut s'authentifier et/ou créer un compte avec un nom d'utilisateur et un mot de passe.
+
+NOTE: pour l'instant il n'y a pas de mail associé aux compte.
+Cependant le nom d'utilisateur *peut être* votre mail, précédé par mailto: , ainsi transformé en URL.
+
+**ATTENTION** il faut choisir un nom d'utilisateur qui soit un **URI absolu** (comme "u:uu"). Certaines choses ne marcheront pas avec un URI relatif (comme "bla" ou "/ble").
 
 ## Naviguer
 Essayez de glisser / déposer cet URI dans le champ "URI pour afficher":
