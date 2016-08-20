@@ -3,6 +3,8 @@
 ## Introduction
 Semantic_forms est une application générique à la fois de navigation du web sémantique et d'annotation,
 et un cadriciel (framework) pour construire des applications d'entreprise centrées sur les formulaires (entrée ou lecture seule).
+Ce manuel parle de l'application générique. Pour les autres aspects, voir [le Wiki](https://github.com/jmvanel/semantic_forms/wiki).
+
 Toutes les données et tous les modèles de données (ontologies) s'appuient sur les recommandations du Web sémantique du W3C:
 https://en.wikipedia.org/wiki/Semantic_Web
 
@@ -47,7 +49,8 @@ Essayez de glisser / déposer cet URI dans le champ "URI pour afficher":
 http://dbpedia.org/resource/Bobby_Bland
 
 Vous allez voir des paires propriété-valeur au sujet de ce chanteur, Bobby Bland.
-Cela constitue autant de triplets sujet-propriété-valeur, qui sont l'essence du Web Sémantique.
+Cela constitue autant de triplets sujet-propriété-valeur, qui sont l'essence du Web Sémantique. Pour s'initier au Web Sémantique, à part l'utilisation de Semantic_forms, vous pouvez regarder [cette courte introduction](http://fr.slideshare.net/straumat/introduction-au-web-smantique) .
+Voir aussi [la page wikipedia.org Web Sémantique](https://fr.wikipedia.org/wiki/Web_s%C3%A9mantique).
 
 D'une manière générale, coller dans le champ "URI pour afficher" un URI téléchargeable, disons \<U1\>, que ce soit un dbpedia ou profil FOAF, ou une ontologie, affiche les triplets
 
