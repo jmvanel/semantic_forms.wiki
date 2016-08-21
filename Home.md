@@ -1,4 +1,7 @@
+<!-- pandoc Home.md > Home.html -->
+
 Welcome to the semantic_forms wiki!
+====
 
 [[User manual|User_manual]] , [[Manuel utilisateur]]
 
