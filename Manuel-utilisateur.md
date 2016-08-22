@@ -13,7 +13,7 @@ Un bac à sable est ici:
 http://212.47.232.171:9111/
 
 On peut aussi télécharger la distribution et lancer l'application web sur sa machine, voir:
-[obtaining the zipped application](https://github.com/jmvanel/semantic_forms/tree/master/scala/forms_play#obtaining-the-zipped-application)
+[Installation de l'application générique `semantic_forms`](https://github.com/jmvanel/semantic_forms/blob/master/doc/fr/install.md)
 
 ### Usages possibles
 

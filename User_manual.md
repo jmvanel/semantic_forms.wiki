@@ -18,6 +18,8 @@ https://github.com/jmvanel/semantic_forms/tree/master/scala/forms_play
 A sandbox is here:
 http://212.47.232.171:9111/
 
+One can also download and launch the distribution, see [Installation of the `semantic_forms` generic application]((https://github.com/jmvanel/semantic_forms/blob/master/doc/en/install.md)
+
 ## Possible usages
 The usages can be personal (via the zip distribution that is a web application), or collective when hosted on a server.
 With only the default models and related forms, the usages are possible:
