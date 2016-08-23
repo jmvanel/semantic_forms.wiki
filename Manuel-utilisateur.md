@@ -1,7 +1,7 @@
 <!-- pandoc Manuel-utilisateur.md --standalone > Manuel-utilisateur.html -->
 [User Manual in english](User_manual)
 
-## Introduction
+## Qu'est ce que c'est? 
 Semantic_forms est une application générique à la fois de navigation du web sémantique et d'annotation,
 et un cadriciel (framework) pour construire des applications d'entreprise centrées sur les formulaires (entrée ou lecture seule).
 Ce manuel parle de l'application générique. Pour les autres aspects, voir [le Wiki](https://github.com/jmvanel/semantic_forms/wiki).
@@ -9,6 +9,7 @@ Ce manuel parle de l'application générique. Pour les autres aspects, voir [le 
 Toutes les données et tous les modèles de données (ontologies) s'appuient sur les recommandations du Web sémantique du W3C:
 https://fr.wikipedia.org/wiki/Semantic_Web
 
+## Utiliser, installer
 Un bac à sable est ici:
 http://212.47.232.171:9111/
 

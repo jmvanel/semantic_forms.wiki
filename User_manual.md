@@ -1,6 +1,6 @@
 [Manuel utilisateur en Français](Manuel-utilisateur)
 
-## Introduction
+## What is this? 
 Semantic_forms is both a generic semantic web navigation and annotation application,
 and a framework to build business applications centered on forms (input forms or read only).
 All data, and all data models (ontologies) leverage on W3C's semantic web recommendations:
@@ -15,6 +15,7 @@ Semantic_forms is like the dbPedia pages (e.g. http://dbPedia.org/resource/Cycas
 The code and how to build from sources is here : 
 https://github.com/jmvanel/semantic_forms/tree/master/scala/forms_play
 
+## Use, install
 A sandbox is here:
 http://212.47.232.171:9111/
 
