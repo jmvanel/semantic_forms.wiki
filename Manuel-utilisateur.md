@@ -11,7 +11,7 @@ https://fr.wikipedia.org/wiki/Semantic_Web
 
 ## Utiliser, installer
 Un bac à sable est ici:
-http://212.47.232.171:9111/
+http://163.172.179.125:9111/
 
 On peut aussi télécharger la distribution et lancer l'application web sur sa machine, voir:
 [Installation de l'application générique `semantic_forms`](https://github.com/jmvanel/semantic_forms/blob/master/doc/fr/install.md)
@@ -97,7 +97,7 @@ La base de données Jena TDB agit comme un cache (indexé par horodatage ou par 
 A l'intérieur de la base de données RDF (SPARQL), les triplets téléchargés à partir de l'URI  `<U1>` sont chargés dans un graphe nommé dont le nom est aussi `<U1>`. C'est ce qu'on appelle le "cache sémantique".
 
 Vous pouvez avoir une vue sur les graphes nommés dans la page "outils"; ici dans le sandbox :
-http://212.47.232.171:9111/tools
+http://163.172.179.125:9111/tools
 , et [ici en local](http://localhost:9000/tools).
 
 ### Avertissement sur l'usage

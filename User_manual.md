@@ -17,7 +17,7 @@ https://github.com/jmvanel/semantic_forms/tree/master/scala/forms_play
 
 ## Use, install
 A sandbox is here:
-http://212.47.232.171:9111/
+http://163.172.179.125:9111/
 
 One can also download and launch the distribution, see [Installation of the `semantic_forms` generic application]((https://github.com/jmvanel/semantic_forms/blob/master/doc/en/install.md)
 
@@ -71,7 +71,7 @@ The Jena TDB database acts as a cache for Internet RDF data, which means:
 Inside the RDF (SPARQL) database, the triples downloaded from URI \<U1\> are loaded into a named graph whose name is also \<U1\>.
 
 You can have a look at the named graphs from the tools page here in the sandbox :
-http://212.47.232.171:9111/tools
+http://163.172.179.125:9111/tools
      
 ## Editing
 ### Editing existing data
