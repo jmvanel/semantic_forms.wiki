@@ -79,6 +79,10 @@ When displaying a subject URI, click on the link right after "Properties for" to
 You can modify any triple, create multiple values with "+" button.
 When finished editing, the SAVE button updates the database.
 
+To remove a triple, remove the contents of the input field. The data will be deleted in the database when pressing the SAVE button.
+
+**CAUTION**: there is no verification that the input data may be lost if you press something else than the SAVE button.
+
 ### Creating a new resource of some RDF type
 
 Once you've uploaded an ontology, you can paste a class URI in the "create instance" field , and the inferred form for the class will be displayed.
@@ -99,6 +103,7 @@ Resource fields (semantic links) are entered either by:
 1. entering any string, that will be added in the database as an URI, with spaces replaced by underscores; the rdf:type of this new URI is set according to the ontologies in database (upon saving the form).
 
 Option 3 creates a new resource in the database that may already exist; better look first in pulldown menu for an already existing resource.
+This behavior is similar to an ordinary Wiki, where one creates a link (in red) which is later populated. But here it is a "semantic wiki", where each node is typed.
 
 Pay attention to the fields marked with "dbpedia completion", like competences and point of interest. There, one types a few letters, and it is completed with relevant concepts from Wikipedia.
 CAUTION: the completion widget works only on Firefox, not Chrome(Chromium) nor Opera nor Android.
