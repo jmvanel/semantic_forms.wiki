@@ -6,10 +6,36 @@ The operations to create a business application with the semantic_forms web fram
 We remind that the generic application is perfectly usable out of the box, see [[User_manual]]. However, it is better to preload common RDF vocabularies and related form specifications and I18N translations, see: [preloading-rdf-content](https://github.com/jmvanel/semantic_forms/tree/master/scala/forms_play#preloading-rdf-content) .
 
 The more basic README information (run locally from sources or from distribution, setting a IDE project, RDF and Lucene database administration) is here:
-https://github.com/jmvanel/semantic_forms/tree/master/scala/forms_play#play-framework-implementations
+`https://github.com/jmvanel/semantic_forms/tree/master/scala/forms_play#play-framework-implementations`
+
+## The ingredients of the forms receipe
+The forms receipe is cooked fresh at each HTTP request!
+
+Case of existing instance:
+```
+instance URI		|	
+form specification(?)	|----> form	
+ontology		|	
+overriden labels	|
+```
+
+Case of creating new instance:
+```
+class URI, or		|	
+form specification	|----> form	
+ontology		|	
+overriden labels	|
+```
 
 ## Create specific ontology
-The ontologies are to be stored in the database. Just like any data, they are managed by the 
+The ontologies are to be stored in the database.
+They specify basically:
+- properties having rdfs:domain and rdfs:range.
+- classes which are the domain and/or range of properties
+
+For instance, the property foaf:currentProject goes from class foaf:Person to class foaf:Project .
+
+Just like any data, the ontologies are managed by the 
 [semantic cache](https://github.com/jmvanel/semantic_forms/wiki/User_manual#the-rdf-cache-and-database).
 
 They can be loaded either by the top page field in the generic application
@@ -51,7 +77,7 @@ It says "for foaf:Person, for an empty form (creation form), use only there prop
 	foaf:currentProject
 	cco:expertise
   ) .
-````
+```
 See https://github.com/jmvanel/semantic_forms/blob/master/scala/forms/form_specs/foaf.form.ttl for the complete file.
 
 As you can see, a form specification basically is an ordered list of RDF properties.
