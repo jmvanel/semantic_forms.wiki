@@ -110,6 +110,8 @@ Lors de l'affichage d'un objet par son URI, cliquez sur le lien à droite après
 Vous pouvez modifier n'importe quel triplet, et créer plusieurs valeurs avec le bouton "+".
 Lorsque vous avez terminé l'édition, le bouton SAUVER met à jour la base de données.
 
+Pour enlever un triplet, enlever le contenu du champ de saisie. La donnée sera supprimée dans la base lors de l'appui sur le bouton SAUVER.
+
 **ATTENTION**: il n'y a pas de vérification que des données entrées pourraient être perdues si on appuie sur autre chose que le bouton SAUVER.
 
 ### Création d'une nouvelle ressource d'un certain type RDF
@@ -121,7 +123,7 @@ on appuie sur le bouton "Créer", et le formulaire inféré pour la classe sera 
 
 Vous pouvez prendre également n'importe quelle classe OWL/RDF Schéma.
 C'est à dire qu'une fois que vous avez téléchargé une ontologie, vous pouvez coller l'URI d'une classe de cette ontologie dans le champ "Créer", 
-Essayez de chercher une classe RDF dans les moteurs de recherche [LOV](http://lov.okfn.org/) ou Swoogle, et de le glisser / déposer dans le champ "créer une instance". Par exemple glisser-déposer cette URL pour créer une espèce biologique:
+Essayez de chercher une classe RDF depuis les moteurs de recherche [LOV](http://lov.okfn.org/) ou Swoogle, et de le glisser / déposer dans le champ "créer une instance". Par exemple glisser-déposer cette URL pour créer une espèce biologique:
 http://dbpedia.org/ontology/Species
 
 REMARQUE: par défaut de nombreuses ontologies utiles sont pré-chargées, comme l'ontologie DBPedia (voir
@@ -138,6 +140,7 @@ Les champs de resources (liens sémantiques) sont saisis soit par:
 1. Entrer n'importe quelle chaîne, qui sera ajoutée dans la base de données comme un URI (les espaces seront remplacés par des soulignés; le `rdf:type` de cette nouvelle URI est défini selon les ontologies dans la base de données (lors de l'enregistrement du formulaire).
 
 L'option 3 crée une nouvelle ressource dans la base de données, qui pourrait déjà exister; il vaut mieux regarder d'abord dans le menu déroulant pour entrer une ressource déjà existante.
+Ce comportement est similaire à un Wiki ordinaire, où l'on crée un lien (rouge) que l'on peuplera ensuite. Mais ici c'est un "wiki sémantique", où chaque noeud est typé.
 
 Remarquez les champs marqués avec "complétion dbPedia», comme compétences et points d'intérêt. Là, on tape quelques lettres, et c'est complété par les concepts pertinents de Wikipedia (en anglais).
 La complétion fonctionne sur Firefox, Chrome, Opéra, et Android (mais il se peut que le serveur dbPeida Lookup soit hosr service).
