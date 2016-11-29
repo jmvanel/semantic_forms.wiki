@@ -9,4 +9,6 @@ Welcome to the semantic_forms wiki!
 
 [[Application Developer manual|Application-development-manual]]
 
-[[Powered by Semantic_forms|Powered by SF]]
+[[Powered by Semantic\_forms|Powered by SF]]
+
+[Other semantic frameworks](https://github.com/jmvanel/semantic_forms/blob/master/doc/en/other_semantic_frameworks.md)
