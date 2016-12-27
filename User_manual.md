@@ -72,7 +72,14 @@ Inside the RDF (SPARQL) database, the triples downloaded from URI \<U1\> are loa
 
 You can have a look at the named graphs from the tools page here in the sandbox :
 http://163.172.179.125:9111/tools
-     
+
+## Search
+
+The wildcard queries, etc, are basic Lucene features, part of Lucene query syntax.
+The query string is simply passed to the Lucene query parser by jena-text and should support any features of Lucene, see:
+[lucene query parser](http://lucene.apache.org/core/6_2_1/queryparser/org/apache/lucene/queryparser/classic/package-summary.html#package.description)
+
+ 
 ## Editing
 ### Editing existing data
 When displaying a subject URI, click on the link right after "Properties for" to display an input form for this URI.

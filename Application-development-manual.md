@@ -13,10 +13,10 @@ The forms receipe is cooked fresh at each HTTP request!
 
 Case of existing instance:
 ```
-instance URI		|	
-form specification(?)	|----> form	
-ontology		|	
-overriden labels	|
+instance URI            |
+form specification(?)   |----> form
+ontology                |
+overriden labels        |
 ```
 
 Case of creating new instance:
@@ -49,8 +49,8 @@ An ontology (RDF vocabulary) can be created with any tool:
 - with Protégé ontology editor
 - in Turtle with a text editor and syntax coloring (Vim, gedit, ...)
 
-We don't have yet the ability within semantic_forms to create or edit an RDF vocabulary; this related to issue #24 
-https://github.com/jmvanel/semantic_forms/issues/24
+We don't have yet the ability within `semantic_forms` to create or edit an RDF vocabulary; this related to issue #24 
+`https://github.com/jmvanel/semantic_forms/issues/24`
 
 ## Create specific form specification
 By default, an automatic form generated in semantic\_forms contains all the available RDF properties for given OWL class, for a creation form. For an pre-filled form (modification form), the form contains all the available RDF triples in the triple database.
@@ -78,25 +78,30 @@ It says "for foaf:Person, for an empty form (creation form), use only there prop
 	cco:expertise
   ) .
 ```
-See https://github.com/jmvanel/semantic_forms/blob/master/scala/forms/form_specs/foaf.form.ttl for the complete file.
+See [foaf.form.ttl](https://github.com/jmvanel/semantic_forms/blob/master/scala/forms/form_specs/foaf.form.ttl) for the complete file.
 
 As you can see, a form specification basically is an ordered list of RDF properties.
 A form specification has an URI that is used in the /form web service.
 It is stored in the SPARQL database.
 
-We don't have yet the ability within semantic_forms to create or edit a form specification; this is related to issues : 
-https://github.com/jmvanel/semantic_forms/issues/28
-https://github.com/jmvanel/semantic_forms/issues/22
+We don't have yet the ability within `semantic_forms` to create or edit a form specification; this is related to issues : 
+`https://github.com/jmvanel/semantic_forms/issues/28`
+`https://github.com/jmvanel/semantic_forms/issues/22`
 
-However, there is a useful utility that writes a skeleton of a form specification from a given OWL class:
+However, there is a useful utility that writes a *skeleton of a form specification* from a given OWL class:
 [FormSpecificationsFromVocabApp](https://github.com/jmvanel/semantic_forms/blob/master/scala/forms/src/main/scala/deductions/runtime/abstract_syntax/FormSpecificationsFromVocab.scala)
 
-## Add specific pages
-### Client side with SF Web services API
-It is possible to create applications from the zip release, without recompiling the Play! application.
-Two services are used for this: `/form` and `/files`.
 
-The `/form` web service is the most flexible way to generate forms within the layout of your application pages.
+## Add specific pages
+
+### Client side with SF Web services API
+It is possible to create applications from the zip release, by calling web services from JavaScript, so without recompiling the Play! application.
+Three services are used for this: `/form` , `/form-data` and `/files`.
+
+#### The `/form` web service
+The `/form` web service is the easiest way to generate forms within the layout of your application pages.
+That is, you get the  `semantic_forms` form in HTML without the top and bottom of page present in the generic `semantic_forms` application.
+
 Here is an example of a web page using JavaScript to call the 3 different variants of the /form web service:
 http://ldp.virtual-assembly.org:9111/assets/example1.html
 There a 3 variants:
@@ -118,7 +123,83 @@ Here is a fragment of JavaScript in this page:
 			'edit' );
 ```
 
-The service `/files` allows to deploy static files in local `files/` directory and sub-diretories. This is where you will deploy your specific application files like example1.html above. The files are served like Apache does: dynamically added files, even during runtime, are served.    
+#### The `/form-data` web service
+The `/form-data` web service is the most flexible way to generate forms within the layout of your application pages.
+This service outputs the raw data in JSON , the same data from which the form in HTML is generated in the generic `semantic_forms` application.
+
+Here is an example of calling the service: get the raw data for a view of a FOAF profile:
+```
+http://localhost:9000/form-data?displayuri=http://jmvanel.free.fr/jmv.rdf%23me
+```
+There you get the default form specification for the foaf:Person class.
+If you want another form specification do this:
+```
+http://localhost:9000/form-data?displayuri=http://jmvanel.free.fr/jmv.rdf%23me&formuri=http://www.virtual-assembly.org/ontologies/1.0/forms%23PersonForm
+```
+The added HTTP parameter formuri is the URI of the form specification.
+If the form specification is not self-hosted, it must be loaded somewhere into the database, like any data or ontology; see [link for loading RDF content into the database](administration.md#preloading-rdf-content)
+
+Adding this to previous URL demands to add or use RDF content in database in PRIV directory (otherwise in default directory TDB). 
+```
+&database=PRIV
+```
+
+Here is a JSON fragment gotten from the service:
+```JSON
+{
+  "subject" : "http://jmvanel.free.fr/jmv.rdf",
+  "fields" : [
+
+{
+    "label" : "prénom",
+    "comment" : "Le prénom d'une personne .",
+    "mandatory" : false,
+    "property" : "http://xmlns.com/foaf/0.1/givenName",
+    "subject" : "",
+    "type_" : "",
+    "value" : "\"Jean-Marc\"",
+    "widgetType" : "Text WidgetType",
+    "openChoice" : true
+  }, {
+    "label" : "nom de famille",
+    "comment" : "Le nom de famille d'une personne .",
+    "mandatory" : false,
+    "property" : "http://xmlns.com/foaf/0.1/familyName",
+    "subject" : "",
+    "type_" : "http://www.w3.org/2000/01/rdf-schema#Literal",
+    "value" : "\"Vanel\"",
+    "widgetType" : "Text WidgetType",
+    "openChoice" : true
+  }, {
+    "label" : "page d'accueil",
+    "comment" : "Une page d'accueil pour quelque chose .",
+    "mandatory" : false,
+    "property" : "http://xmlns.com/foaf/0.1/homepage",
+    "subject" : "",
+    "type_" : "http://xmlns.com/foaf/0.1/Document",
+    "value" : "http://jmvanel.free.fr/",
+    "widgetType" : "Text WidgetType",
+    "openChoice" : true
+  }, 
+
+  {
+    "label" : "type",
+    "comment" : "Le sujet est une instance d'une classe ",
+    "mandatory" : false,
+    "property" : "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
+    "subject" : "",
+    "type_" : "http://www.w3.org/2000/01/rdf-schema#Class",
+    "value" : "http://xmlns.com/foaf/0.1/Person",
+    "widgetType" : "Text WidgetType",
+    "openChoice" : true
+  }
+
+]}
+```
+
+#### The `/files` web service
+The service `/files` allows to deploy static files in local `files/` directory and sub-directories. This is where you will deploy your specific application files like example1.html above. The files are served like Apache does: dynamically added files, even during runtime, are served.    
+
 
 ###   Using (X)HTML templates
 
