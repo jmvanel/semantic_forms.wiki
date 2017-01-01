@@ -21,10 +21,10 @@ overriden labels        |
 
 Case of creating new instance:
 ```
-class URI, or		|	
-form specification	|----> form	
-ontology		|	
-overriden labels	|
+class URI, or           |
+form specification      |----> form
+ontology                |
+overriden labels        |
 ```
 
 ## Create specific ontology
@@ -144,6 +144,11 @@ Adding this to previous URL demands to add or use RDF content in database in PRI
 &database=PRIV
 ```
 
+Adding this to previous URL results in a edition form:
+```
+&Edit=yes
+```
+
 Here is a JSON fragment gotten from the service:
 ```JSON
 {
@@ -156,30 +161,33 @@ Here is a JSON fragment gotten from the service:
     "mandatory" : false,
     "property" : "http://xmlns.com/foaf/0.1/givenName",
     "subject" : "",
-    "type_" : "",
+    "type" : "",
     "value" : "\"Jean-Marc\"",
     "widgetType" : "Text WidgetType",
-    "openChoice" : true
+    "openChoice" : true,
+    "cardinality" : "0 Or More"
   }, {
     "label" : "nom de famille",
     "comment" : "Le nom de famille d'une personne .",
     "mandatory" : false,
     "property" : "http://xmlns.com/foaf/0.1/familyName",
     "subject" : "",
-    "type_" : "http://www.w3.org/2000/01/rdf-schema#Literal",
+    "type" : "http://www.w3.org/2000/01/rdf-schema#Literal",
     "value" : "\"Vanel\"",
     "widgetType" : "Text WidgetType",
-    "openChoice" : true
+    "openChoice" : true,
+    "cardinality" : "0 Or More"
   }, {
     "label" : "page d'accueil",
     "comment" : "Une page d'accueil pour quelque chose .",
     "mandatory" : false,
     "property" : "http://xmlns.com/foaf/0.1/homepage",
     "subject" : "",
-    "type_" : "http://xmlns.com/foaf/0.1/Document",
+    "type" : "http://xmlns.com/foaf/0.1/Document",
     "value" : "http://jmvanel.free.fr/",
-    "widgetType" : "Text WidgetType",
-    "openChoice" : true
+    "widgetType" : "URI WidgetType",
+    "openChoice" : true,
+    "cardinality" : "0 Or More"
   }, 
 
   {
@@ -188,10 +196,11 @@ Here is a JSON fragment gotten from the service:
     "mandatory" : false,
     "property" : "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
     "subject" : "",
-    "type_" : "http://www.w3.org/2000/01/rdf-schema#Class",
+    "type" : "http://www.w3.org/2000/01/rdf-schema#Class",
     "value" : "http://xmlns.com/foaf/0.1/Person",
-    "widgetType" : "Text WidgetType",
-    "openChoice" : true
+    "widgetType" : "URI WidgetType",
+    "openChoice" : true,
+    "cardinality" : "0 Or More"
   }
 
 ]}
