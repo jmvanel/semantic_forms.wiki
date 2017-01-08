@@ -1,0 +1,15 @@
+# 2017-01-08 10:56:46 INFO  gloze:181 - reading file:/home/jmv/src/semantic_forms.wiki/data/ex1.kml.xsd
+# 2017-01-08 10:56:46 WARN  gloze:557 - file not found: file:/home/jmv/src/semantic_forms.wiki/data/ex1.kml.xsd
+# 2017-01-08 10:56:46 WARN  gloze:632 - using no schema mapping for document element: kml
+@base          <file:///home/jmv/mystuff> .
+</home/jmv/mystuff>  <http://www.opengis.net/kml/2.2#kml>
+                [ <http://www.opengis.net/kml/2.2#Document>
+                          [ <http://www.opengis.net/kml/2.2#Placemark>
+                                    [ <http://www.opengis.net/kml/2.2#Point>
+                                              [ <http://www.opengis.net/kml/2.2#coordinates>
+                                                        "-74.006393,40.714172,0" ] ;
+                                      <http://www.opengis.net/kml/2.2#description>
+                                              "New York City" ;
+                                      <http://www.opengis.net/kml/2.2#name>
+                                              "New York City"
+                                    ] ] ] .
