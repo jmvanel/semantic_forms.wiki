@@ -1,7 +1,7 @@
 <!-- pandoc Manuel-utilisateur.md --standalone > Manuel-utilisateur.html -->
 [User Manual in english](User_manual)
 
-## Qu'est ce que c'est? 
+## SF, qu'est ce que c'est? 
 Semantic_forms est une application générique à la fois de navigation du web sémantique et d'annotation,
 et un cadriciel (framework) pour construire des applications d'entreprise centrées sur les formulaires (entrée ou lecture seule).
 Ce manuel parle de l'application générique. Pour les autres aspects, voir [le Wiki](https://github.com/jmvanel/semantic_forms/wiki).
@@ -65,18 +65,26 @@ D'une manière générale, coller dans le champ "Afficher" un URI téléchargeab
 ```turtle
 <U1> ?P ?O.
 ```
-comme l'application web DBPedia le fait aussi.
-Ensuite, vous pouvez naviguer de liens en liens, tout comme dans DBPedia (et dans le Web).
+comme l'application web DBPedia.org le fait aussi.
+Ensuite, vous pouvez naviguer de liens en liens, tout comme dans DBPedia (et aussi dans le LOD, ce que DBPedia.org ne fait pas).
+
+Pour voir les liens "inverses"
+```turtle
+?S ?P <U1> .
+```
+cela se passe différemment de DBPedia.org . Comme ils peuvent être très nombreux, ils ne sont pas affichés dans la même page, il y a un bouton "liens inverses" sur la page (et sur chaque triplet).
+
+Si on ne trouve pas ce qu'on veut dans les "liens inverses", on peut lancer la "recherche étendue". Celle ci va chercher tout ce qui est à 2 sauts dans le graphe global (4 possibilités: direct-direct, direct-inverse, inverse-direct, inverse-inverse).
 
 Il y a quelques points de départ dans le champ de saisie "URI pour afficher", cliquez sur le triangle sur la droite.
 
 ## Chargement de données sémantiques
 En naviguant comme ci-dessus, vous avez visualisé, et vous avez aussi chargé.
 Qu'est ce que des données sémantiques?
-Il s'agit d'URL (URI) qui contiennent non pas du contenu destiné à la visualisation directe (HTML), mais des triplets. Typiquement, ces URI téléchargeables sont:
+Il s'agit d'URL (URI) qui contiennent non pas du contenu destiné à la visualisation directe (HTML), mais des triplets. C'est ce qu'on appelle LOD (Données Ouvertes Liées, Linked Open Data). Typiquement, ces URI téléchargeables sont:
 
 - des profils personnels FOAF: exemple: [mon profil FOAF public]()
-- des entrées de dbpedia.orgn comme ci-dessus
+- des entrées de [dbpedia.org](http://dbpedia.org) comme ci-dessus
 - un URI d'un conteneur LDP (Linked Data Platform): exemple: les URI créés par `Semantic_forms` lui-même.
 
 En quoi consiste le chargement des données sémantiques?
