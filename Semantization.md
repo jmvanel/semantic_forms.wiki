@@ -15,7 +15,7 @@ java -cp $JARS deductions.runtime.connectors.CSVImporterApp  \
 ```
 
 The 3 arguments are:
-- input CSV fiel or URL (with header row)
+- input CSV file or URL (with header row)
 - base URL for the rows,
 - URL or File ( in Turtle ) for adding details to each row
 
@@ -57,42 +57,42 @@ A sample produced by this step is:
 ### Step 2: transform the graph by SPARQL
 Then a second step can be a SPARQL query that will for instance split Person and Organization fields that are mixed in a single CSV row.
 Here is a typîcal SPARQL query for extracting Person (foaf:Organization has already been created in first step). Here, we copy Person specific properties into a new foaf:Person instance, and the rest of the properties are copied to a newly forged URI. Note that we must create a triple to connect the person and the organization.
- 
+Note that we need SPARQL Update for manipulating graphs.
+
 ```sparql
 prefix dc: <http://purl.org/dc/elements/1.1/>
 prefix dct: <http://purl.org/dc/terms/>
 prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 prefix foaf: <http://xmlns.com/foaf/0.1/>
 prefix cco: <http://purl.org/ontology/cco/core#>
-prefix pair: <http://virtual-assembly.org/pair_v2#> .
+prefix pair: <http://virtual-assembly.org/pair_v2#>
 
-CONTRUCT { GRAPH <urn:/Voisins/new> {
+DELETE { GRAPH <urn:gv/contacts> {?ORGA ?P ?O .}}
+INSERT { GRAPH <urn:/Voisins/new> {
   ?PERSON a foaf:Person ;
           foaf:familyName ?FN
           foaf:givenName ?GN ;
           foaf:mbox ?MB ;
           foaf:phone ?PH .
-}}
+
+  ?newURI a foaf:Organization .
+  ?newURI ?P ?O .
+  ?newURI pair:hasResponsible ?ORGA .
+}
 WHERE { GRAPH <urn:gv/contacts> {
   ?PERSON a <http://vocab.sindice.net/csv/Row> ;
           foaf:familyName ?FN
           foaf:givenName ?GN ;
           foaf:mbox ?MB ;
           foaf:phone ?PH .
-}} ;
-CONTRUCT { GRAPH <urn:/Voisins/new> {
-  ?newURI a foaf:Organization .
-  ?newURI ?P ?O .
-  ?newURI pair:hasResponsible ?ORGA .
-}
-WHERE { GRAPH <urn:gv/contacts> {
+
   ?ORGA ?P ?O .
   FILTER( ?P != foaf:familyName &&
           ?P != foaf:givenName &&
           ?P != foaf:mbox ?MB &&
           ?P != foaf:phone )
    BIND (URI(CONCAT( STR(?ORGA), "#org") ) AS ?newURI)
-}}
+}
 ```
 ### Step 3: dispatching triples to user-specific named graphs
 Then a third step can be dispatching triples to user-specific named graphs, so that each user has complete edit and delete rights on her data. For this , there is application `UserNamedGraphsDispatcherApp` .
