@@ -70,7 +70,7 @@ prefix pair: <http://virtual-assembly.org/pair_v2#>
 DELETE { GRAPH <urn:gv/contacts> {?ORGA ?P ?O .}}
 INSERT { GRAPH <urn:/Voisins/new> {
   ?PERSON a foaf:Person ;
-          foaf:familyName ?FN
+          foaf:familyName ?FN ;
           foaf:givenName ?GN ;
           foaf:mbox ?MB ;
           foaf:phone ?PH .
@@ -78,10 +78,10 @@ INSERT { GRAPH <urn:/Voisins/new> {
   ?newURI a foaf:Organization .
   ?newURI ?P ?O .
   ?newURI pair:hasResponsible ?ORGA .
-}
+}}
 WHERE { GRAPH <urn:gv/contacts> {
   ?PERSON a <http://vocab.sindice.net/csv/Row> ;
-          foaf:familyName ?FN
+          foaf:familyName ?FN ;
           foaf:givenName ?GN ;
           foaf:mbox ?MB ;
           foaf:phone ?PH .
@@ -91,10 +91,19 @@ WHERE { GRAPH <urn:gv/contacts> {
           ?P != foaf:givenName &&
           ?P != foaf:mbox ?MB &&
           ?P != foaf:phone )
-   BIND (URI(CONCAT( STR(?ORGA), "#org") ) AS ?newURI)
-}
+   BIND (URI(CONCAT( STR(?ORGA), "-org") ) AS ?newURI)
+}}
 ```
-### Step 3: dispatching triples to user-specific named graphs
+### Step 4 (facultative) generate skeleton ontogy from instance
+
+Using Euler / Eye rule engine for Trutle and N3 rule language:
+```shell
+eye --nope --query rules-documentorQ.n3 rules-documentor.n3 \
+     ~/data/Non_public/Voisins-sur-site.csv.ttl ~/ontologies/foaf.n3 \
+  > ~/src/assemblee-virtuelle.github.io/grands-voisins-v2/onto.ttl
+```
+
+### Step 4: dispatching triples to user-specific named graphs
 Then a third step can be dispatching triples to user-specific named graphs, so that each user has complete edit and delete rights on her data. For this , there is application `UserNamedGraphsDispatcherApp` .
 
 ## Convert XML in RDF
