@@ -94,7 +94,14 @@ WHERE { GRAPH <urn:gv/contacts> {
    BIND (URI(CONCAT( STR(?ORGA), "-org") ) AS ?newURI)
 }}
 ```
-### Step 4 (facultative) generate skeleton ontogy from instance
+
+This can be conveniently run in command line:
+```shell
+java -cp $JARS tdb.tdbupdate --loc=TDB \
+     --update=~/src/assemblee-virtuelle.github.io/grands-voisins-v2/split-person-orga.rq
+```
+
+### Step 3 (facultative) generate skeleton ontogy from instance
 
 Using Euler / Eye rule engine for Trutle and N3 rule language:
 ```shell
@@ -104,7 +111,11 @@ eye --nope --query rules-documentorQ.n3 rules-documentor.n3 \
 ```
 
 ### Step 4: dispatching triples to user-specific named graphs
-Then a third step can be dispatching triples to user-specific named graphs, so that each user has complete edit and delete rights on her data. For this , there is application `UserNamedGraphsDispatcherApp` .
+Then step 4 can be dispatching triples to user-specific named graphs, so that each user has complete edit and delete rights on her data. For this , there is application `UserNamedGraphsDispatcherApp` .
+in command line:
+```shell
+java -cp $JARS deductions.runtime.sparql_cache.algos.UserNamedGraphsDispatcherApp urn:/Voisins/new
+```
 
 ## Convert XML in RDF
 ### Step 1: XML to raw RDF (direct mapping)
