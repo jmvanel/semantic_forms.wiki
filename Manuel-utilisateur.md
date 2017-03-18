@@ -176,5 +176,10 @@ Mais les arbres et les tables peuvent facilement se reformuler en graphes.
 A partir de l'application `Semantic_forms`, on peut tracer des diagrammes en appuyant sur les icones au triangle avec 3 ronds. On ne peut (encore) ajouter / enlever des noeuds dans ces diagrammes, voir l'issue:
 https://github.com/jmvanel/semantic_forms/issues/91
 
+# Divers
+
+Ce site offre un convertisseur commode entre RDFa, Turtle, etc:
+http://www.easyrdf.org/converter
+
 
  

@@ -152,57 +152,46 @@ Adding this to previous URL results in a edition form:
 Here is a JSON fragment gotten from the service:
 ```JSON
 {
-  "subject" : "http://jmvanel.free.fr/jmv.rdf",
-  "fields" : [
-
-{
-    "label" : "prénom",
-    "comment" : "Le prénom d'une personne .",
+  "subject" : "http://jmvanel.free.fr/jmv.rdf#me",
+  "title" : "Jean-Marc Vanel",
+  "thumbnail" : "http://jmvanel.free.fr/images/jmv_id.jpg",
+  "fields" : [ {
+    "subject" : "http://jmvanel.free.fr/jmv.rdf#me",
+    "subjectLabel" : "Jean-Marc Vanel",
+    "property" : "http://xmlns.com/foaf/0.1/firstName",
+    "label" : "firstName",
+    "comment" : "The first name of a person.",
     "mandatory" : false,
-    "property" : "http://xmlns.com/foaf/0.1/givenName",
-    "subject" : "",
-    "type" : "",
-    "value" : "\"Jean-Marc\"",
-    "widgetType" : "Text WidgetType",
-    "openChoice" : true,
-    "cardinality" : "0 Or More"
-  }, {
-    "label" : "nom de famille",
-    "comment" : "Le nom de famille d'une personne .",
-    "mandatory" : false,
-    "property" : "http://xmlns.com/foaf/0.1/familyName",
-    "subject" : "",
+    "value" : "Jean-Marc",
     "type" : "http://www.w3.org/2000/01/rdf-schema#Literal",
-    "value" : "\"Vanel\"",
     "widgetType" : "Text WidgetType",
     "openChoice" : true,
     "cardinality" : "0 Or More"
   }, {
-    "label" : "page d'accueil",
-    "comment" : "Une page d'accueil pour quelque chose .",
+    "subject" : "http://jmvanel.free.fr/jmv.rdf#me",
+    "subjectLabel" : "Jean-Marc Vanel",
+    "property" : "http://xmlns.com/foaf/0.1/schoolHomepage",
+    "label" : "schoolHomepage",
+    "comment" : "A homepage of a school attended by the person.",
     "mandatory" : false,
-    "property" : "http://xmlns.com/foaf/0.1/homepage",
-    "subject" : "",
+    "value" : "http://www.ens-cachan.fr/",
     "type" : "http://xmlns.com/foaf/0.1/Document",
-    "value" : "http://jmvanel.free.fr/",
     "widgetType" : "URI WidgetType",
     "openChoice" : true,
     "cardinality" : "0 Or More"
-  }, 
-
-  {
-    "label" : "type",
-    "comment" : "Le sujet est une instance d'une classe ",
-    "mandatory" : false,
+  }, {
+    "subject" : "http://jmvanel.free.fr/jmv.rdf#me",
+    "subjectLabel" : "Jean-Marc Vanel",
     "property" : "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
-    "subject" : "",
-    "type" : "http://www.w3.org/2000/01/rdf-schema#Class",
+    "label" : "type",
+    "comment" : "The subject is an instance of a class.",
+    "mandatory" : false,
     "value" : "http://xmlns.com/foaf/0.1/Person",
+    "type" : "http://www.w3.org/2000/01/rdf-schema#Class",
     "widgetType" : "URI WidgetType",
     "openChoice" : true,
     "cardinality" : "0 Or More"
   }
-
 ]}
 ```
 #### The `/sparl-data` web service
