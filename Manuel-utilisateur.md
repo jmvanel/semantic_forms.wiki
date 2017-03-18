@@ -2,7 +2,7 @@
 [User Manual in english](User_manual)
 
 ## SF, qu'est ce que c'est? 
-Semantic_forms est une application générique à la fois de navigation du web sémantique et d'annotation,
+`Semantic_forms` est une application générique à la fois de navigation du web sémantique et d'annotation,
 et un cadriciel (framework) pour construire des applications d'entreprise centrées sur les formulaires (entrée ou lecture seule).
 Ce manuel parle de l'application générique. Pour les autres aspects, voir [le Wiki](https://github.com/jmvanel/semantic_forms/wiki).
 
@@ -33,7 +33,7 @@ En ce qui concerne la mise en œuvre, `Semantic_forms` tire parti de Jena TDB, d
 
 `Semantic_forms` est fonctionnel en sortant de la boîte, une fois qu'on a dézippé le [logiciel](https://github.com/jmvanel/semantic_forms/releases), ou qu'on l'a construit à partir des sources. Pas besoin d'installer séparément une base de données ou d'autres composants.
 Vous pouvez naviguer dans vos données RDF (Turtle, JSON-LD) chargées dans la base locale Jena TDB aussi facilement que dans les profils FOAF sur Internet, ou mélanger les deux.
-`Semantic_forms` ressemble aux pages de DBPedia (par exemple http://dbPedia.org/resource/Cycas), mais où l'on peut aussi modifier tous les champs, et charger n'importe quelles données du LOD, y compris des modèles de données et des formulaires.
+`Semantic_forms` ressemble aux pages de DBPedia (par exemple http://dbPedia.org/resource/Cycas), mais où l'on peut aussi modifier tous les champs, et charger n'importe quelles données du [LOD](http://dbpedia.org/resource/Linked_data), y compris des modèles de données et des formulaires.
 
 Le code et la façon de construire à partir de sources sont ici:
 https://github.com/jmvanel/semantic_forms/tree/master/scala/forms_play .
@@ -93,11 +93,11 @@ Ainsi, au fur et à mesure de la navigation, on se fait sa propre sélection de 
 Et si c'est une instance partagée de `Semantic_forms`, on partage:
 
 1. la connaissance de ce qui a été chargé par chacun, via la page [historique](http://ldp.virtual-assembly.org:9111/history), [historique sur localhost](http://ldp.ass:9000/history) ),
-2. et surtout la possibilité de créer des liens sémantiques juste via un menu déroulant (voir édition plus bas)
+2. la possibilité de créer des liens sémantiques via un menu déroulant (voir édition plus bas)
 
 ### Le cache et la base de données RDF
 
-La base de données Jena TDB agit comme un cache (indexé par horodatage ou par ETag) pour les données RDF Internet, ce qui signifie:
+La base de données Jena TDB agit comme un cache (indexé par horodatage `Last-Updated` par `ETag`, par `Expires`) pour les données RDF Internet, ce qui signifie:
 
 - Afficher la deuxième fois est beaucoup plus rapide;
 - En tenant compte des en-têtes HTTP, les données peuvent être rechargées si la source distante est modifiée
@@ -114,7 +114,7 @@ Si vous voulez juste naviguer sur la source de données dbPedia.org, par exemple
 
 ## Édition
 ### Modification des données existantes
-Lors de l'affichage d'un objet par son URI, cliquez sur le lien à droite après "Propriétés" pour afficher un formulaire de saisie pour cet URI.
+Lors de l'affichage d'un objet par son URI, cliquez sur l'icône "crayon" pour afficher un formulaire de saisie pour cet URI.
 Vous pouvez modifier n'importe quel triplet, et créer plusieurs valeurs avec le bouton "+".
 Lorsque vous avez terminé l'édition, le bouton SAUVER met à jour la base de données.
 
@@ -125,25 +125,27 @@ Pour enlever un triplet, enlever le contenu du champ de saisie. La donnée sera 
 ### Création d'une nouvelle ressource d'un certain type RDF
 
 #### Choix de la classe
-Il y a deux manières. On peut d'abord simplement se baser sur les classes prédéfinies dans la page Web.
+Il y a deux manières. On peut d'abord simplement se baser sur les classes suggérées définies dans la page Web.
 On sélectionne dans le menu déroulant à proximité du bouton "Créer" l'une des classes pré-définies (les classes FOAF, etc).
 on appuie sur le bouton "Créer", et le formulaire inféré pour la classe sera affiché.
 
-Vous pouvez prendre également n'importe quelle classe OWL/RDF Schéma.
-C'est à dire qu'une fois que vous avez téléchargé une ontologie, vous pouvez coller l'URI d'une classe de cette ontologie dans le champ "Créer", 
+Vous pouvez prendre également n'importe quelle classe OWL ou RDF Schéma, qui soit auto-hébergée.
+C'est à dire que l'URI (URL dans ce cas) de la classe permet de de télécharger les triplets qui définissent celle-ci, ou bien toute l'ontologie à laquelle elle appartient. Cela fait partie des bonnes pratiques du web sémantique (cf les [5 étoiles sur la tasse de Tim B.L.](https://www.w3.org/DesignIssues/LinkedData.html) ).
+
+Donc vous pouvez coller l'URI d'une classe dans le champ "Créer", 
 Essayez de chercher une classe RDF depuis les moteurs de recherche [LOV](http://lov.okfn.org/) ou Swoogle, et de le glisser / déposer dans le champ "créer une instance". Par exemple glisser-déposer cette URL pour créer une espèce biologique:
 http://dbpedia.org/ontology/Species
 
 REMARQUE: par défaut de nombreuses ontologies utiles sont pré-chargées, comme l'ontologie DBPedia (voir
 ["README updading RDF content"](https://github.com/jmvanel/semantic_forms/tree/master/scala/forms_play#updading-rdf-content)
- pour en pré-charger plus). Dans le cas où l'ontologie ne serait pas pré-chargée, vous pouvez la charger, comme les données, à partir de son URL, comme expliqué ci-dessus dans [Navigation](#navigation). A noter que, après le téléchargement de l'ontologie, vous ne verrez pas grand'chose, car vous ne verrez typiquement que les triplets au sujet de l'ontologie elle même. Cependant toutes les classes et propriétés sont bien là, comme le montrent les statistiques de téléchargement.
+ pour en pré-charger plus). Dans le cas où l'ontologie ne serait pas pré-chargée, cela marchera quand, parce que SF va la télécharger. Vous pouvez aussi la charger explicitelent , comme tous les types de données, à partir de son URL, comme expliqué ci-dessus dans [Navigation](#navigation). A noter que, après le téléchargement de l'ontologie, vous ne verrez pas grand'chose, car vous ne verrez typiquement que les triplets au sujet de l'ontologie elle même. Cependant toutes les classes et propriétés sont bien là, comme le montrent les statistiques de téléchargement.
 
 #### Edition des formulaires  
 Les champs littéraux (chaînes de caractères) sont entrés en fonction de leur type de données (chaîne simple, nombre, date, ...) avec des champs d'entrée conformes à HTML5. Le bouton "EDIT" à proximité ouvre une fenêtre pour entrer un texte de plusieurs lignes.
 
 Les champs de resources (liens sémantiques) sont saisis soit par:
 
-1. le choix d'une valeur possible par menu déroulant, et qui a été déduite des triplets `rdfs:range` et `rdf:type`,
+1. le choix d'une valeur possible par menu déroulant, et qui a été inférée des triplets contenant `rdfs:domain`, `rdfs:range`, `rdf:type` et `rdfs:subclassOf`,
 1. Coller, ou glisser-déposer, un URI venant d'ailleurs (page web ordinaire, ou application `Semantic_forms`),
 1. Entrer n'importe quelle chaîne, qui sera ajoutée dans la base de données comme un URI (les espaces seront remplacés par des soulignés; le `rdf:type` de cette nouvelle URI est défini selon les ontologies dans la base de données (lors de l'enregistrement du formulaire).
 
@@ -151,7 +153,7 @@ L'option 3 crée une nouvelle ressource dans la base de données, qui pourrait d
 Ce comportement est similaire à un Wiki ordinaire, où l'on crée un lien (rouge) que l'on peuplera ensuite. Mais ici c'est un "wiki sémantique", où chaque noeud est typé.
 
 Remarquez les champs marqués avec "complétion dbPedia», comme compétences et points d'intérêt. Là, on tape quelques lettres, et c'est complété par les concepts pertinents de Wikipedia (en anglais).
-La complétion fonctionne sur Firefox, Chrome, Opéra, et Android (mais il se peut que le serveur dbPeida Lookup soit hosr service).
+La complétion fonctionne sur Firefox, Chrome, Opéra, et Android (mais il se peut que le serveur dbPedia Lookup soit hors service).
 
 ## Graphe et diagrammes
 

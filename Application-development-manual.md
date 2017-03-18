@@ -205,6 +205,15 @@ Here is a JSON fragment gotten from the service:
 
 ]}
 ```
+#### The `/sparl-data` web service
+
+service /sparql-form
+
+```
+http://localhost:9000/sparql-form?query=PREFIX+foaf%3A+%3Chttp%3A%2F%2Fxmlns.com%2Ffoaf%2F0.1%2F%3E%0D%0ACONSTRUCT+{%3FP+foaf%3Aphone+%3FPH}WHERE+{GRAPH%20?G%20{%3FP+foaf%3Aphone+%3FPH+%3B+a+foaf%3APerson}}
+```
+
+
 
 #### The `/files` web service
 The service `/files` allows to deploy static files in local `files/` directory and sub-directories. This is where you will deploy your specific application files like example1.html above. The files are served like Apache does: dynamically added files, even during runtime, are served.    

@@ -75,7 +75,7 @@ A KML Placemark has a KML Point; W3C's Geo ontology does allow a SpatialThing to
 ```
 
 A kml:name becomes a rdfs:label.
-```
+````sparql
 PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
 {?S  kml:name ?NAME } => { ?S rdfs:label ?NAME }
 ```
