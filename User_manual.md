@@ -114,3 +114,13 @@ This behavior is similar to an ordinary Wiki, where one creates a link (in red) 
 
 Pay attention to the fields marked with "dbpedia completion", like competences and point of interest. There, one types a few letters, and it is completed with relevant concepts from Wikipedia.
 CAUTION: the completion widget works only on Firefox, not Chrome(Chromium) nor Opera nor Android.
+
+
+### Annotation of websites
+If one "loads" a non-semantic web site (not RDFa nor microdata), this happens in `semantic_forms`:
+
+- the type foaf:Document is applied to it
+- an appropriate form is opened for editing, which allows to add metadata, and in particular dc:subject via the dbPedia completion
+
+There is thus a functionality of type Diigo, but with the vast thesaurus of Wikipedia.
+

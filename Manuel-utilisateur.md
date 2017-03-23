@@ -155,6 +155,14 @@ Ce comportement est similaire à un Wiki ordinaire, où l'on crée un lien (roug
 Remarquez les champs marqués avec "complétion dbPedia», comme compétences et points d'intérêt. Là, on tape quelques lettres, et c'est complété par les concepts pertinents de Wikipedia (en anglais).
 La complétion fonctionne sur Firefox, Chrome, Opéra, et Android (mais il se peut que le serveur dbPedia Lookup soit hors service).
 
+#### Annotation de sites web
+Si on "charge" un site web non sémantique (non RDFa ni microdata), il se passe ceci dans `semantic_forms`:
+
+- le type foaf:Document lui est attribué
+- un formulaire approprié est ouvert en édition, qui permet de lui ajouter des métadonnées, et notamment des dc:subject via la complétion dbPedia
+
+On a un ainsi une fonctiopnalité de type Diigo, mais avec le vaste thésaurus de Wikipedia.
+ 
 ## Graphe et diagrammes
 
 Les bases de données en graphe (structure mathématique avec des noeuds et des liens) sont à la mode.
@@ -177,7 +185,7 @@ A partir de l'application `Semantic_forms`, on peut tracer des diagrammes en app
 https://github.com/jmvanel/semantic_forms/issues/91
 
 # Divers
-
+## Outils
 Ce site offre un convertisseur commode entre RDFa, Turtle, etc:
 http://www.easyrdf.org/converter
 
