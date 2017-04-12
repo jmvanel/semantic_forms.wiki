@@ -136,10 +136,10 @@ If you want another form specification do this:
 ```
 http://localhost:9000/form-data?displayuri=http://jmvanel.free.fr/jmv.rdf%23me&formuri=http://www.virtual-assembly.org/ontologies/1.0/forms%23PersonForm
 ```
-The added HTTP parameter formuri is the URI of the form specification.
+The (facultative) ) added HTTP parameter formuri is the URI of the form specification.
 If the form specification is not self-hosted, it must be loaded somewhere into the database, like any data or ontology; see [link for loading RDF content into the database](administration.md#preloading-rdf-content)
 
-Adding this to previous URL demands to add or use RDF content in database in PRIV directory (otherwise in default directory TDB). 
+Adding this to previous URL specifies to add or use RDF content in database located in PRIV/ directory (otherwise in default directory TDB). 
 ```
 &database=PRIV
 ```
@@ -150,12 +150,17 @@ Adding this to previous URL results in a edition form:
 ```
 
 Here is a JSON fragment gotten from the service:
-```JSON
+```json
 {
   "subject" : "http://jmvanel.free.fr/jmv.rdf#me",
   "title" : "Jean-Marc Vanel",
   "thumbnail" : "http://jmvanel.free.fr/images/jmv_id.jpg",
-  "fields" : [ {
+  "formURI" : "http://www.virtual-assembly.org/ontologies/1.0/forms#PersonForm",
+  "formLabel" : "forms#PersonForm",
+
+  "fields" : [
+
+{
     "subject" : "http://jmvanel.free.fr/jmv.rdf#me",
     "subjectLabel" : "Jean-Marc Vanel",
     "property" : "http://xmlns.com/foaf/0.1/firstName",
@@ -166,8 +171,11 @@ Here is a JSON fragment gotten from the service:
     "type" : "http://www.w3.org/2000/01/rdf-schema#Literal",
     "widgetType" : "Text WidgetType",
     "openChoice" : true,
-    "cardinality" : "0 Or More"
-  }, {
+    "cardinality" : "0:*",
+    "isImage" : false
+  },
+
+{
     "subject" : "http://jmvanel.free.fr/jmv.rdf#me",
     "subjectLabel" : "Jean-Marc Vanel",
     "property" : "http://xmlns.com/foaf/0.1/schoolHomepage",
@@ -178,8 +186,11 @@ Here is a JSON fragment gotten from the service:
     "type" : "http://xmlns.com/foaf/0.1/Document",
     "widgetType" : "URI WidgetType",
     "openChoice" : true,
-    "cardinality" : "0 Or More"
-  }, {
+    "cardinality" : "0:*",
+    "isImage" : false
+  }, 
+
+{
     "subject" : "http://jmvanel.free.fr/jmv.rdf#me",
     "subjectLabel" : "Jean-Marc Vanel",
     "property" : "http://www.w3.org/1999/02/22-rdf-syntax-ns#type",
@@ -190,10 +201,16 @@ Here is a JSON fragment gotten from the service:
     "type" : "http://www.w3.org/2000/01/rdf-schema#Class",
     "widgetType" : "URI WidgetType",
     "openChoice" : true,
-    "cardinality" : "0 Or More"
+    "cardinality" : "0:*",
+    "htmlName" : "%3Chttp%3A%2F%2Fjmvanel.free.fr%2Fjmv.rdf%23me%3E+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23type%3E+%3C%3E+.%0A",
+    "isImage" : false
   }
 ]}
 ```
+
+The htmlName JSON key above is, as the name implies, an HTML name parameter that can the used to as a name in an HTML form, for the /save service. This name is an URL-encoded triple in N-Triple (Turtle) syntax. This way the server knows which original triple has been modified.
+
+
 #### The `/sparl-data` web service
 
 service /sparql-form
