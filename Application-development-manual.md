@@ -149,7 +149,16 @@ Adding this to previous URL results in a edition form:
 &Edit=yes
 ```
 
-Here is a JSON fragment gotten from the service:
+#### JSON format returned by the services
+This format represents a list of triples, that is an RDF graph, but it's not JSON-LD.
+It has :
+- all the information JSON-LD has ("subject", "property", "value")
+- URI's in extenso (no prefixes), simpler for JSON developers, and not needing a JavaScript RDF library.
+- computed data ready for I18N displaying: labels ("subjectLabel", "valueLabel", "label" for property), images ("thumbnail", if available)
+
+Hopefully it can be reused also by non-RDF applications, to share web components.
+
+Here is a JSON fragment gotten from the `/form-data` service:
 ```json
 {
   "subject" : "http://jmvanel.free.fr/jmv.rdf#me",
@@ -172,7 +181,7 @@ Here is a JSON fragment gotten from the service:
     "widgetType" : "Text WidgetType",
     "openChoice" : true,
     "cardinality" : "0:*",
-    "isImage" : false
+    "htmlName" : "%3Chttp%3A%2F%2Fjmvanel.free.fr%2Fjmv.rdf%23me%3E+%3Chttp%3A%2F%2Fxmlns.com%2Ffoaf%2F0.1%2FfirstName%3E+%22Jean-Marc%22+.%0A"
   },
 
 {
@@ -187,6 +196,8 @@ Here is a JSON fragment gotten from the service:
     "widgetType" : "URI WidgetType",
     "openChoice" : true,
     "cardinality" : "0:*",
+    "htmlName" : "%3Chttp%3A%2F%2Fjmvanel.free.fr%2Fjmv.rdf%23me%3E+%3Chttp%3A%2F%2Fxmlns.com%2Ffoaf%2F0.1%2FschoolHomepage%3E+%3Chttp%3A%2F%2Fwww.ens-cachan.fr%2F%3E+.%0A",
+    "valueLabel" : "http://www.ens-cachan.fr/",
     "isImage" : false
   }, 
 
@@ -203,12 +214,13 @@ Here is a JSON fragment gotten from the service:
     "openChoice" : true,
     "cardinality" : "0:*",
     "htmlName" : "%3Chttp%3A%2F%2Fjmvanel.free.fr%2Fjmv.rdf%23me%3E+%3Chttp%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23type%3E+%3C%3E+.%0A",
+    "valueLabel" : "Person",
     "isImage" : false
   }
 ]}
 ```
 
-The htmlName JSON key above is, as the name implies, an HTML name parameter that can the used to as a name in an HTML form, for the /save service. This name is an URL-encoded triple in N-Triple (Turtle) syntax. This way the server knows which original triple has been modified.
+The htmlName JSON key above is, as the name implies, an HTML name parameter that can the used as a name in an HTML form, for the /save service. This name is an URL-encoded triple in N-Triple (Turtle) syntax. This way the server knows which original triple has been modified.
 
 
 #### The `/sparl-data` web service
