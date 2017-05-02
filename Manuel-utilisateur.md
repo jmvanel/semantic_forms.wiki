@@ -20,11 +20,11 @@ On peut aussi télécharger la distribution et lancer l'application web sur sa m
 
 Les usages peuvent être personnels (via la distribution zip qui est une application web), ou collective lorsque hébergé sur un serveur. Avec seulement les modèles par défaut et les formulaires associés, ces usages sont possibles:
 
--     gestionnaire de contacts,
--     gestionnaire de projets,
--     moteur de blog,
--     gestionnaire de notes,
--     ...
+- gestionnaire de contacts,
+- gestionnaire de projets,
+- moteur de blog,
+- gestionnaire de notes,
+- ...
 
 On peut créer son profil FOAF (pour l'héberger en statique ailleurs ou le visualiser dans l'application), naviguer sur le Web de données en gardant trace, ou tout type de gestion de données structurées.
 
@@ -179,10 +179,38 @@ Ces chemins sont navigables par des pages de l'application, mais aussi et surtou
 - algorihmes de graphes
  
 La structure de graphe est plus générale que celles d'arbre et de table.
-Mais les arbres et les tables peuvent facilement se reformuler en graphes.
+Ce qui signifie que les arbres et les tables peuvent facilement se reformuler en graphes.
+Et dans l'autre sens, une table peut de manière naturelle être vue comme un graphe.
 
 A partir de l'application `Semantic_forms`, on peut tracer des diagrammes en appuyant sur les icones au triangle avec 3 ronds. On ne peut (encore) ajouter / enlever des noeuds dans ces diagrammes, voir l'issue:
 https://github.com/jmvanel/semantic_forms/issues/91
+
+A noter qu'on peut générer un diagramme à partir d'une requête quelconque, dans la page /tools .
+On peut ainsi confectionner son graphe à volonté, par exemple, mes amis et les amis de mes amis:
+```turtle
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+
+CONSTRUCT {
+  <http://jmvanel.free.fr/jmv.rdf#me> foaf:knows ?FRIEND .
+  ?FRIEND foaf:familyName ?N1 .
+  ?FRIEND foaf:knows ?FF .
+  ?FF foaf:familyName ?N2 .
+} WHERE {
+  GRAPH ?GR {
+   <http://jmvanel.free.fr/jmv.rdf#me> foaf:knows ?FRIEND .
+  }
+  {
+    GRAPH ?GR2 {
+     { ?FRIEND foaf:familyName ?N1 . }
+     UNION { ?FRIEND foaf:knows ?FF . }
+    }
+  } UNION {
+  GRAPH ?GR3 {
+     ?FF foaf:familyName ?N2 .
+    }
+  }
+}
+```
 
 # Divers
 ## Outils
