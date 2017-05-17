@@ -225,12 +225,12 @@ The htmlName JSON key above is, as the name implies, an HTML name parameter that
 
 #### The `/sparl-data` web service
 
-service /sparql-form
+The `/sparl-data` service, like the `/sparql` and  `/sparql-form`, takes in input a SPARQL query, as HTTP parameter query.
+Like the `/form-data` web service, the `/sparl-data` service returns a "rich" JSON data structure described above.
 
 ```
-http://localhost:9000/sparql-form?query=PREFIX+foaf%3A+%3Chttp%3A%2F%2Fxmlns.com%2Ffoaf%2F0.1%2F%3E%0D%0ACONSTRUCT+{%3FP+foaf%3Aphone+%3FPH}WHERE+{GRAPH%20?G%20{%3FP+foaf%3Aphone+%3FPH+%3B+a+foaf%3APerson}}
+http://localhost:9000/sparql-data?query=PREFIX+foaf%3A+%3Chttp%3A%2F%2Fxmlns.com%2Ffoaf%2F0.1%2F%3E%0D%0ACONSTRUCT+{%3FP+foaf%3Aphone+%3FPH}WHERE+{GRAPH%20?G%20{%3FP+foaf%3Aphone+%3FPH+%3B+a+foaf%3APerson}}
 ```
-
 
 
 #### The `/files` web service
