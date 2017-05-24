@@ -149,6 +149,24 @@ Adding this to previous URL results in a edition form:
 &Edit=yes
 ```
 
+#### The `/create-data` web service
+
+Like the `/form-data` web service, the `/create-data` service returns a "rich" JSON data structure described here.
+It takes the same HTTP parameters as the /create web page:
+```
+uri=
+formuri=
+```
+
+For example:
+
+http://localhost:9000/create-data?uri=&uri=http%3A%2F%2Fraw.githubusercontent.com%2Fjmvanel%2Fsemantic_forms%2Fmaster%2Fvocabulary%2Fforms%23personForm
+
+#### The `/create-html` web service
+Like the `/create` service, it produces a input form for creating ar instance of given class. But it has no web page header.
+
+NOT YET IMPLEMENTED. 
+
 #### JSON format returned by the services
 This format represents a list of triples, that is an RDF graph, but it's not JSON-LD.
 It has :
@@ -223,10 +241,10 @@ Here is a JSON fragment gotten from the `/form-data` service:
 The htmlName JSON key above is, as the name implies, an HTML name parameter that can the used as a name in an HTML form, for the /save service. This name is an URL-encoded triple in N-Triple (Turtle) syntax. This way the server knows which original triple has been modified.
 
 
-#### The `/sparl-data` web service
+#### The `/sparql-data` web service
 
-The `/sparl-data` service, like the `/sparql` and  `/sparql-form`, takes in input a SPARQL query, as HTTP parameter query.
-Like the `/form-data` web service, the `/sparl-data` service returns a "rich" JSON data structure described above.
+The `/sparql-data` service, like the `/sparql` and  `/sparql-form`, takes in input a SPARQL query, as HTTP parameter query.
+Like the `/form-data` web service, the `/sparql-data` service returns a "rich" JSON data structure described above.
 
 ```
 http://localhost:9000/sparql-data?query=PREFIX+foaf%3A+%3Chttp%3A%2F%2Fxmlns.com%2Ffoaf%2F0.1%2F%3E%0D%0ACONSTRUCT+{%3FP+foaf%3Aphone+%3FPH}WHERE+{GRAPH%20?G%20{%3FP+foaf%3Aphone+%3FPH+%3B+a+foaf%3APerson}}
