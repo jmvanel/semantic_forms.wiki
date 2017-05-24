@@ -12,14 +12,14 @@ Semantic_forms is functional out the box, once you've built it from sources. No 
 You can navigate in your RDF data (Turtle, Json-LD, RDF/XML) loaded in Jena TDB as easily as navigating FOAF profiles on Internet, or mixing both.
 Semantic_forms is like the dbPedia pages (e.g. http://dbPedia.org/resource/Cycas), but where one can also edit all  fields, and load data from anywhere, including data models (RDF vocabularies) and forms.
 
-The code and how to build from sources is here : 
-https://github.com/jmvanel/semantic_forms/tree/master/scala/forms_play
-
 ## Use, install
 A sandbox is here:
 http://163.172.179.125:9111/
 
-One can also download and launch the distribution, see [Installation of the `semantic_forms` generic application]((https://github.com/jmvanel/semantic_forms/blob/master/doc/en/install.md)
+One can also download and launch the distribution, see [Installation of the `semantic_forms` generic application](https://github.com/jmvanel/semantic_forms/blob/master/doc/en/install.md)
+
+The code and how to build from sources is here : 
+https://github.com/jmvanel/semantic_forms/tree/master/scala/forms_play
 
 ## Possible usages
 The usages can be personal (via the zip distribution that is a web application), or collective when hosted on a server.
