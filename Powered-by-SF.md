@@ -1,4 +1,5 @@
 - Play app. : https://github.com/jmvanel/corporate_risk
-- Javascript app. : https://github.com/deductions/sharecoop-app
-- Javascript app. : https://github.com/assemblee-virtuelle/semforms2
-- Play app. : https://github.com/assemblee-virtuelle/semforms (decrecated)
+- Backend app. with Simfony2 front-end: https://github.com/assemblee-virtuelle/grands-voisins-v2
+
+
+
