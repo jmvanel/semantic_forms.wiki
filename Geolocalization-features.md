@@ -1,12 +1,12 @@
 # Input data with GPS
-When there are geo:long and / or geo:lat in a form, the values are filled in real time from GPS device.
+When there are `geo:long` and / or `geo:lat` in a form, the values are filled in real time from GPS device.
 Example:
 http://localhost:9000/create?uri=nature%3AObservation
 
 # Computing path length
 
 ## Getting path length statistics
-- display RDF data as table : http://localhost:9000/page?feature=geoloc:stats ( this load the statitics into SF according to ontologies geoloc: and vehman: ( see prefix.cc )
+- display RDF data as table : http://localhost:9000/page?feature=geoloc:stats ( this loads the statistics into SF according to ontologies `geoloc:` and `vehman:` ( see http://prefix.cc )
 - getting statistics with SPARQL: the table button in /tools page allows to see a table from the SPARQL results) 
 Example query:
 ```sparql
