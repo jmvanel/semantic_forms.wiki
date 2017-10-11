@@ -39,12 +39,16 @@ Le code et la façon de construire à partir de sources sont ici:
 https://github.com/jmvanel/semantic_forms/tree/master/scala/forms_play .
 
 ## Authentification et comptes
-Avant de faire quoi que ce soit, il faut s'authentifier et/ou créer un compte avec un nom d'utilisateur et un mot de passe.
+Avant créer du contenu, il faut s'authentifier ou créer un compte avec un nom d'utilisateur et un mot de passe.
 
-NOTE: pour l'instant il n'y a pas de mail associé aux compte.
-Cependant le nom d'utilisateur *peut être* votre mail, précédé par mailto: , ainsi transformé en URL.
+Ensuite, vous pouvez revendiquer une identité FOAF foaf:Person sur la page de cette foaf:Person, grâce au bouton "revendiquer".
 
-**ATTENTION** il faut choisir un nom d'utilisateur qui soit un **URI absolu** (comme "u:uu"). Certaines choses ne marcheront pas avec un URI relatif (comme "bla" ou "/ble").
+Cela permet  d'associer un mail, et toutes les données habituelles au compte.
+Lors de développements ultérieurs, les centres d'intérêts, les personnes connues pourront être utilisés pour créer des vues personalisées.
+
+**NOTE**
+Si un nom d'utilisateur comme XXX n'est pas un **URI absolu** (comme "u:uu"), il est transformé en user:XXX (ou en mailto:x@x.com s'il contient un arobase @).
+Le nom d'utilisateur *peut être* votre mail, précédé par mailto: , ce qui est un URI absolu valide.
 
 ## Naviguer
 Essayez de glisser / déposer cet URI dans le champ "Afficher":
@@ -78,12 +82,20 @@ Si on ne trouve pas ce qu'on veut dans les "liens inverses", on peut lancer la "
 
 Il y a quelques points de départ dans le champ de saisie "URI pour afficher", cliquez sur le triangle sur la droite.
 
+## Recherche textuelle
+
+Il s'agit d'une recherche à la Google.
+On cherche dans tous les triplets la chaîne de caractères donnée.
+Pour la procaine version, on utilisera la liaison avec [Lucene](https://lucene.apache.org/core/), afin d'avoir une recherche plus robuste (accents, etc).
+Les résultats sont classés via un comptage de liens RDF, analogue RDF du Google page rank.
+Pour des raisons de performance, le comptage de liens est recalculé à chaque ajout ou modification via `/display , /edit , /create` .
+
 ## Chargement de données sémantiques
 En naviguant comme ci-dessus, vous avez visualisé, et vous avez aussi chargé.
 Qu'est ce que des données sémantiques?
 Il s'agit d'URL (URI) qui contiennent non pas du contenu destiné à la visualisation directe (HTML), mais des triplets. C'est ce qu'on appelle LOD (Données Ouvertes Liées, Linked Open Data). Typiquement, ces URI téléchargeables sont:
 
-- des profils personnels FOAF: exemple: [mon profil FOAF public]()
+- des profils personnels FOAF: exemple: [mon profil FOAF public](http://jmvanel.free.fr/jmv.rdf#me)
 - des entrées de [dbpedia.org](http://dbpedia.org) comme ci-dessus
 - un URI d'un conteneur LDP (Linked Data Platform): exemple: les URI créés par `Semantic_forms` lui-même.
 
@@ -92,8 +104,10 @@ La navigation et l'affichage d'un URI téléchargeable charge également dans la
 Ainsi, au fur et à mesure de la navigation, on se fait sa propre sélection de l'Internet des données.
 Et si c'est une instance partagée de `Semantic_forms`, on partage:
 
-1. la connaissance de ce qui a été chargé par chacun, via la page [historique](http://ldp.virtual-assembly.org:9111/history), [historique sur localhost](http://ldp.ass:9000/history) ),
+1. la connaissance de ce qui a été créé par chacun, via la page [historique sur le bac à sable](http://semantic-forms.cc:9111/history), [historique sur localhost](http://ldp.ass:9000/history) ),
+1. les URI sémantiques mis en cache depuis Internet, comme expliqué ci-dessus,
 2. la possibilité de créer des liens sémantiques via un menu déroulant (voir édition plus bas)
+3. la traceabilité de ce que chacun a édité sur le même sujet RDF (auteur et date)
 
 ### Le cache et la base de données RDF
 
@@ -142,6 +156,7 @@ REMARQUE: par défaut de nombreuses ontologies utiles sont pré-chargées, comme
 
 #### Edition des formulaires  
 Les champs littéraux (chaînes de caractères) sont entrés en fonction de leur type de données (chaîne simple, nombre, date, ...) avec des champs d'entrée conformes à HTML5. Le bouton "EDIT" à proximité ouvre une fenêtre pour entrer un texte de plusieurs lignes.
+Cela permet de remplir un billet (post) : http://semantic-forms.cc:9111/create?uri=&uri=http%3A%2F%2Frdfs.org%2Fsioc%2Fns%23Post#form
 
 Les champs de resources (liens sémantiques) sont saisis soit par:
 
@@ -161,7 +176,8 @@ Si on "charge" un site web non sémantique (non RDFa ni microdata), il se passe 
 - le type foaf:Document lui est attribué
 - un formulaire approprié est ouvert en édition, qui permet de lui ajouter des métadonnées, et notamment des dc:subject via la complétion dbPedia
 
-On a un ainsi une fonctiopnalité de type Diigo, mais avec le vaste thésaurus de Wikipedia.
+On a un ainsi une fonctionnalité de type Diigo, mais avec le vaste thésaurus de Wikipedia.
+On peut dire que ce sont des hyperliens commentés.
  
 ## Graphe et diagrammes
 
