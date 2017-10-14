@@ -28,12 +28,12 @@ Les usages peuvent être personnels (via la distribution zip qui est une applica
 
 On peut créer son profil FOAF (pour l'héberger en statique ailleurs ou le visualiser dans l'application), naviguer sur le Web de données en gardant trace, ou tout type de gestion de données structurées.
 
-### La techniques sous-jacente
+### La technologie sous-jacente
 En ce qui concerne la mise en œuvre, `Semantic_forms` tire parti de Jena TDB, de Play! Framework, Scala et Banana-RDF.
 
 `Semantic_forms` est fonctionnel en sortant de la boîte, une fois qu'on a dézippé le [logiciel](https://github.com/jmvanel/semantic_forms/releases), ou qu'on l'a construit à partir des sources. Pas besoin d'installer séparément une base de données ou d'autres composants.
 Vous pouvez naviguer dans vos données RDF (Turtle, JSON-LD) chargées dans la base locale Jena TDB aussi facilement que dans les profils FOAF sur Internet, ou mélanger les deux.
-`Semantic_forms` ressemble aux pages de DBPedia (par exemple http://dbPedia.org/resource/Cycas), mais où l'on peut aussi modifier tous les champs, et charger n'importe quelles données du [LOD](http://dbpedia.org/resource/Linked_data), y compris des modèles de données et des formulaires.
+`Semantic_forms` ressemble aux pages de DBPedia (par exemple http://dbPedia.org/resource/Cycas), mais où l'on peut aussi annoter tous les champs, et charger n'importe quelles données du [LOD](http://dbpedia.org/resource/Linked_data), y compris des modèles de données et des formulaires.
 
 Le code et la façon de construire à partir de sources sont ici:
 https://github.com/jmvanel/semantic_forms/tree/master/scala/forms_play .
@@ -43,7 +43,8 @@ Avant créer du contenu, il faut s'authentifier ou créer un compte avec un nom 
 
 Ensuite, vous pouvez revendiquer une identité FOAF foaf:Person sur la page de cette foaf:Person, grâce au bouton "revendiquer".
 
-Cela permet  d'associer un mail, et toutes les données habituelles au compte.
+Cela permet d'associer au compte un mail, et toutes les données habituelles
+.
 Lors de développements ultérieurs, les centres d'intérêts, les personnes connues pourront être utilisés pour créer des vues personalisées.
 
 **NOTE**
@@ -227,6 +228,25 @@ CONSTRUCT {
   }
 }
 ```
+# Usages spéciaux, trucs et conseils
+## SF et Wiki
+
+Comme expliqué dans [[Edition des formulaires]], il est possible d'entrer une chaîne quelconque pour un lien RDF (transformée en URL avec le préfixe du serveur suivi de /ldp/).
+Par la suite , on pourra compléter cet URL sémantique en cliquant dessus, comme dans un Wiki. Mais ici, il s'git d'un Wiki appuyé sur un réseau sémantique RDF.   
+
+## Réseau social
+Les classes sioc:Post et sioc:Thread permettent d'entrer des billets et des fils de discussion.
+On peut attaquer directement avec un billet, et par la suite on peut y répondre via le champ "a répondu" (note: c'est la traduction français "officielle" dans corps du vocabulaire).
+
+Comme tout ce qui est SF, n ne peut modifier les billets de autres.
+Si on veut juste réclamer ponctuellement une correction quelque part, il suffit d'appuyer sur le bouton "+" le plus proche; quand l'autre utilisateur aura modifié, on peut alors détruire son entrée.
+
+## Trucs et astuces, FAQ
+
+- afficher la liste des instances(membres) d'une classe:
+	utiliser la recherche sans mot de recherche, mais avec une classe dans le chemp classe à côté, par exemple foaf:Person
+- j'ai oublié mon nom d'utilisateur:
+	le retrouver parmi les foaf:OnlineAccount
 
 # Divers
 ## Outils
