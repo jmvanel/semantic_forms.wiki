@@ -61,7 +61,7 @@ Typically, these downloadable URI are:
 - dbpedia.org entries
 - URL's from a LDP container (linked Data Platform)
 
-### The RDF cache and database
+### The RDF cache within database
 
 The Jena TDB database acts as a cache for Internet RDF data, which means:
 
@@ -72,6 +72,13 @@ Inside the RDF (SPARQL) database, the triples downloaded from URI \<U1\> are loa
 
 You can have a look at the named graphs from the tools page here in the sandbox :
 http://163.172.179.125:9111/tools
+
+We refer to it as "Semantic Cache".
+
+### Contents of the RDF database
+- preloaded ontologies, each in its graph at its URI
+- user data (those entered in the forms), each in a graph user:XXX
+- RDF documents from the Internet, each in his graph at its URI
 
 ## Search
 
@@ -85,6 +92,11 @@ The query string is simply passed to the Lucene query parser by jena-text and sh
 When displaying a subject URI, click on the link right after "Properties for" to display an input form for this URI.
 You can modify any triple, create multiple values with "+" button.
 When finished editing, the SAVE button updates the database.
+
+**NOTES**:
+
+- You can not modify any triple, because triples from the Internet, and those created by other users belong to them; they can only be changed by them.
+- the author and the timestamp of each triple are indicated in visualization mode
 
 To remove a triple, remove the contents of the input field. The data will be deleted in the database when pressing the SAVE button.
 

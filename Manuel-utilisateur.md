@@ -110,7 +110,7 @@ Et si c'est une instance partagée de `Semantic_forms`, on partage:
 2. la possibilité de créer des liens sémantiques via un menu déroulant (voir édition plus bas)
 3. la traceabilité de ce que chacun a édité sur le même sujet RDF (auteur et date)
 
-### Le cache et la base de données RDF
+### Le cache RDF dans la base de données RDF
 
 La base de données Jena TDB agit comme un cache (indexé par horodatage `Last-Updated` par `ETag`, par `Expires`) pour les données RDF Internet, ce qui signifie:
 
@@ -123,6 +123,13 @@ Vous pouvez avoir une vue sur les graphes nommés dans la page "outils"; ici dan
 http://163.172.179.125:9111/tools
 , et [ici en local](http://localhost:9000/tools).
 
+On parle de "Cache Sémantique".
+
+### Contenu de la base de données RDF
+- ontologies préchargées, chacune dans son graphe à son URI
+- données utilisateur (celles entrées dans les formulaires), chacune dans un graphe user:XXX
+- documents RDF provenant d'Internet, chacun dans son graphe à son URI
+
 ### Avertissement sur l'usage
 
 Si vous voulez juste naviguer sur la source de données dbPedia.org, par exemple dbPedia.org, sans vouloir enrichir la base commune avec les URL parcourus, il vaut mieux ne pas utiliser une instance partagée de `Semantic_forms`. Dans ce cas, vous pouvez naviguer à peu près de la même façon sur dbPedia.org lui-même.
@@ -130,8 +137,13 @@ Si vous voulez juste naviguer sur la source de données dbPedia.org, par exemple
 ## Édition
 ### Modification des données existantes
 Lors de l'affichage d'un objet par son URI, cliquez sur l'icône "crayon" pour afficher un formulaire de saisie pour cet URI.
-Vous pouvez modifier n'importe quel triplet, et créer plusieurs valeurs avec le bouton "+".
+Vous pouvez modifier n'importe quel triplet créé par vous, et créer plusieurs valeurs avec le bouton "+".
 Lorsque vous avez terminé l'édition, le bouton SAUVER met à jour la base de données.
+
+**NOTES**:
+
+- Vous ne pouvez modifier n'importe quel triplet, car les triplets provenant d'Internet, et ceux créés par d'autres utilisateurs leur appartiennent; ils ne sont modifiables que par eux.
+- l'auteur et l'horodatage de chaque triplet sont indiqués en mode visualisation
 
 Pour enlever un triplet, enlever le contenu du champ de saisie. La donnée sera supprimée dans la base lors de l'appui sur le bouton SAUVER.
 
