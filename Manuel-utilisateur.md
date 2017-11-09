@@ -243,15 +243,53 @@ CONSTRUCT {
 # Usages spéciaux, trucs et conseils
 ## SF et Wiki
 
-Comme expliqué dans [[Edition des formulaires]], il est possible d'entrer une chaîne quelconque pour un lien RDF (transformée en URL avec le préfixe du serveur suivi de /ldp/).
-Par la suite , on pourra compléter cet URL sémantique en cliquant dessus, comme dans un Wiki. Mais ici, il s'git d'un Wiki appuyé sur un réseau sémantique RDF.   
+Comme expliqué dans [Edition des formulaires](#edition-des-formulaires), il est possible d'entrer une chaîne quelconque pour un lien RDF (transformée en URL avec le préfixe du serveur suivi de /ldp/).
+Par la suite , on pourra compléter cet URL sémantique en cliquant dessus, comme dans un Wiki. Mais ici, il s'agit d'un Wiki appuyé sur un réseau sémantique RDF.   
 
-## Réseau social
+## Réseau social: discussions
 Les classes sioc:Post et sioc:Thread permettent d'entrer des billets et des fils de discussion.
-On peut attaquer directement avec un billet, et par la suite on peut y répondre via le champ "a répondu" (note: c'est la traduction français "officielle" dans corps du vocabulaire).
+Ainsi des forums et des blogs peuvent être construits.
+On peut attaquer directement avec un billet, et par la suite on peut y répondre via le champ "a répondu" (note: c'est la traduction français "officielle" dans le corps du vocabulaire).
 
-Comme tout ce qui est SF, n ne peut modifier les billets de autres.
+Comme tout ce qui est SF, on ne peut modifier les billets de autres.
 Si on veut juste réclamer ponctuellement une correction quelque part, il suffit d'appuyer sur le bouton "+" le plus proche; quand l'autre utilisateur aura modifié, on peut alors détruire son entrée.
+
+## Réseau social: communautés, vues ciblées
+
+Un frein important à un usage étendu de `semantic_forms` est qu'on risque d'être envahi par des choses qui ne nous intéressent pas. On a besoin de d'un analogue à la page d'accueil de Facebook.
+On a besoin de pouvoir commodément afficher plusieurs communautés dans SF. On est dans les données ouvertes, donc le critère d'affichage n'est pas nécessairement "mes amis" à la Facebook.
+On voudrait avoir une vue centrée sur un concept, qui montre ce qui s'est passé récemment là-dessus. Grâce à la fonctionnalité `/history?uri=` , c'est justement ce qu'on peut faire. Le bouton avec l'image ![http://semantic-forms.cc:9112/assets/images/radial_layout.png](radial_layout) lance exactement ça. Précisément il montre les URI atteints à partir de là par des chemins RDF de longueur <= 2, triés dans l'ordre historique.
+On peut voir cela comme un moyen d'expliciter des communautés d'intérêts. On peut se centrer sur n'importe que URI: une entrée de Wikipedia/dbPedia, un projet, une personne, etc.
+Exemples: Pendant la journée biodiversité à ISWC on a lancé une communauté "biodiversité":
+[/history?uri=http://dbpedia.org/resource/Biodiversity](http://semantic-forms.cc:9112/history?uri=http%3A%2F%2Fdbpedia.org%2Fresource%2FBiodiversity)
+
+On peut envisager des tas de communautés centrées sur des sujets techniques, comme le TAL (Traitement Automatique des Langues):
+[/history?uri=http://dbpedia.org/resource/Natural_language_processing](http://semantic-forms.cc:9112/history?uri=http%3A%2F%2Fdbpedia.org%2Fresource%2FNatural_language_processing])
+
+Et tout simplement pour avoir tout ce qui se rattache au développement logiciel:
+[/history?uri=http://dbpedia.org/resource/Computer_programming](http://semantic-forms.cc:9112/history?uri=http%3A%2F%2Fdbpedia.org%2Fresource%2FComputer_programming)
+
+Evidemment, il faut avoir suffisamment de liens, et des liens suffisamment sémantiques, pour avoir des vues assez remplies.
+
+Pour accrocher ensemble tous les participants d'une communauté, on a besoin d'un URI "central" par rapport à cette communauté. S'il n'y en existe pas déjà:
+
+-    créer un projet ad-hoc dans vos projets de votre profil foaf:Person
+-    ensuite les autres participants vont l'ajouter dans leurs `foaf:currentProject`
+
+De cette façon plusieurs communautés peuvent cohabiter sans se confondre. On pourrait filtrer aussi sur un foaf:Group ad-hoc.
+
+
+Pour afficher un tableau de bord centré sur quelque chose, Jazz par exemple:
+
+- soit on sort tout ce qui pointe sur Jazz, ordonné par comptage de liens (page rank)
+[/backlinks?q=http://dbpedia.org/resource/Jazz](http://semantic-forms.cc:9112/backlinks?q=http%3A%2F%2Fdbpedia.org%2Fresource%2FJazz)
+- soit on sort tout ce qui est à une distance <= 2 ,  par ordre chronologique
+[/history?uri=http://dbpedia.org/resource/Jazz](http://semantic-forms.cc:9112/history?uri=http%3A%2F%2Fdbpedia.org%2Fresource%2FJazz)
+
+**Fonctionnalités à venir**
+
+On peut être encore plus flexible, et potentiellement utiliser une requête SPARQL pour filter ce qu'on veut voir. Ensuite, comme dans /history actuellement, on afficherait dans l'ordre chonologique inverse.
+On aurait besoin aussi de gérer ses pages d'accueil préférées.
 
 ## Trucs et astuces, FAQ
 

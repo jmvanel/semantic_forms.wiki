@@ -1,3 +1,5 @@
+<!-- pandoc User_manual.md --standalone >  User_manual.html -->
+
 [Manuel utilisateur en Français](Manuel-utilisateur)
 
 ## What is this? 
@@ -136,3 +138,53 @@ If one "loads" a non-semantic web site (not RDFa nor microdata), this happens in
 
 There is thus a functionality of type Diigo, but with the vast thesaurus of Wikipedia.
 
+# Special uses, tips and advice
+## SF and Wiki
+
+As explained in [Editing forms](#editing), it is possible to enter any string for an RDF link (transformed into a URL with the prefix of the server followed by / ldp /).
+Subsequently, we can complete this semantic URL by clicking on it, as in a Wiki. But here it is a Wiki based on an RDF semantic network.
+
+## Social Network: Discussions
+The sioc:Post and sioc:Thread classes allow you to enter posts and threads.
+Thus forum and blogs can be built.
+We can attack directly with a posts, and then one can answer it via the "answered" field.
+
+Like anything that is SF, you can not change other's posts.
+If you just want to punctually claim a correction somewhere, just press the "+" button closest; when the other user has modified, you can then remove your entry.
+
+## Social Network: Communities, Targeted Views
+
+A major barrier to extended use of `semantic_forms` is that we risk being invaded by things that do not interest us. We need an analogue of the Facebook home page.
+You need to be able to conveniently display multiple communities in SF. We are in open data, so the display criterion is not necessarily "my friends" like on Facebook.
+We would like to have a concept-centered view, which shows what happened recently on that. Thanks to the `/history?uri=` feature, that's exactly what we can do. The button with the image ![http://semantic-forms.cc:9112/assets/images/radial_layout.png](radial_layout) launches exactly that. Precisely it shows the URI's reached from there by RDF paths of length <= 2, sorted in the historical order.
+This can be seen as a way of making explicit communities of interest. We can focus on any URI: an entry from Wikipedia / dbPedia, a project, a person, etc.
+Examples: During the biodiversity day at ISWC, a "biodiversity" community was launched:
+[/history?uri=http://dbpedia.org/resource/Biodiversity](http://semantic-forms.cc:9112/history?uri=http%3A%2F%2Fdbpedia.org%2Fresource%2FBiodiversity)
+
+We can envisage a lot of communities centered on technical subjects, like the NLP ( Natural Language Processing):
+[/history?uri=http://dbpedia.org/resource/Natural_language_processing](http://semantic-forms.cc:9112/history?uri=http%3A%2F%2Fdbpedia.org%2Fresource%2FNatural_language_processing)
+
+And just to have everything related to software development:
+[/history?uri=http://dbpedia.org/resource/Computer_programming](http://semantic-forms.cc:9112/history?uri=http%3A%2F%2Fdbpedia.org%2Fresource%2FComputer_programming)
+
+Of course, you need to have enough links, and enough semantic links, to have views enough populated.
+
+To hook together all participants in a community, we need a "central" URI for that community. If there is not already one:
+
+- create an ad-hoc project in your projects from your profile foaf: Person
+- then the other participants will add it in their `foaf: currentProject`
+
+In this way, several communities can cohabit without getting confused. We could also filter on a foaf: Group ad-hoc.
+
+
+To display a dashboard centered on something, Jazz for example:
+
+- or we show everything that points to Jazz, ordered by counting of links (page rank)
+[/backlinks?q=http://dbpedia.org/resource/Jazz](http://semantic-forms.cc:9112/backlinks?q=http%3A%2F%2Fdbpedia.org%2Fresource%2FJazz)
+- either we take out everything that is at a distance <= 2, in chronological order
+[/history?uri=http://dbpedia.org/resource/Jazz](http://semantic-forms.cc:9112/history?uri=http%3A%2F%2Fdbpedia.org%2Fresource%2FJazz)
+
+**Future work**
+
+We can be even more flexible, and potentially use a SPARQL query to filter what we want to see. Then, as in / history currently, we would display in reverse chonological order.
+One would also need to manage his favorite homepages.
