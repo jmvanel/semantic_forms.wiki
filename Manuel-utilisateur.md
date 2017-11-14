@@ -87,7 +87,7 @@ Il y a quelques points de départ dans le champ de saisie "URI pour afficher", c
 
 Il s'agit d'une recherche à la Google.
 On cherche dans tous les triplets la chaîne de caractères donnée.
-Pour la procaine version, on utilisera la liaison avec [Lucene](https://lucene.apache.org/core/), afin d'avoir une recherche plus robuste (accents, etc).
+On utilise la liaison avec [Lucene](https://lucene.apache.org/core/), afin d'avoir une recherche plus robuste (accents, etc).
 Les résultats sont classés via un comptage de liens RDF, analogue RDF du Google page rank.
 Pour des raisons de performance, le comptage de liens est recalculé à chaque ajout ou modification via `/display , /edit , /create` .
 
@@ -240,6 +240,17 @@ CONSTRUCT {
   }
 }
 ```
+
+## Inférences, vous avez dit inférences?
+`semantic_forms` ne fait pas d'inférence a posteriori sur la base SPARQL.
+Par exemple, lors de la création d'une `foaf:Person`, `semantic_forms` n'ajoutera pas un triplet pour dire que cette `foaf:Person` est aussi un  `foaf:Agent` (ce qui est vrai).
+Les seules inférences sont celles applquées en mode édition d'un formulaire, afin de proposer des propriétés conformes à la classe demandée (en mode création) et aux classes constatées (en mode re-édition).
+Voir dans [Edition des formulaires](#edition-des-formulaires) les inférences effectuées lors de la génération des formulaires.
+
+**NOTE**
+Certaines bases SPARQL, comme BlazeGraph, font automatiquement des [inférences simples (RDFS+)](https://wiki.blazegraph.com/wiki/index.php/InferenceAndTruthMaintenance).
+Jena TDB, la base SPARQL de `semantic_forms` n'en fait pas.
+
 # Usages spéciaux, trucs et conseils
 ## SF et Wiki
 

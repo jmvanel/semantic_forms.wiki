@@ -138,6 +138,16 @@ If one "loads" a non-semantic web site (not RDFa nor microdata), this happens in
 
 There is thus a functionality of type Diigo, but with the vast thesaurus of Wikipedia.
 
+## Inferences, you said inferences?
+`semantic_forms` does not make a posteriori inference on the SPARQL database.
+For example, when creating a `foaf:Person`,` semantic_forms` will not add a triple to say that this `foaf:Person` is also a` foaf:Agent` (which is true).
+The only inferences are those applied in edit mode of a form, in order to propose properties in accordance with the requested class (in creation mode) or the exsting type classes (in re-edition mode).
+See in [Editing forms] (# edition-des-formes) the inferences made when generating forms.
+
+**NOTE**
+Some SPARQL databases, such as BlazeGraph, automatically make [simple inferences (RDFS +)] (https://wiki.blazegraph.com/wiki/index.php/InferenceAndTruthMaintenance).
+Jena TDB, the SPARQL database of `semantic_forms` does not do it.
+
 # Special uses, tips and advice
 ## SF and Wiki
 
