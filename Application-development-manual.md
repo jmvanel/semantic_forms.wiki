@@ -109,6 +109,8 @@ Notable differences from the W3C recommandation:
 - when PUTting or POSTing to relative URI `/a/b/my.ttl` , the container  `/a/b/` does not have to be created in advance
 - storing non-RDF data (e.g. images) is not implemented
 
+The correspondance between the SPARQL database and the LDP services is thus: when PUTting or POSTing to relative URI `/a/b/my.ttl` , the corresponding absolute URI will become a graph in SPARQL database, whose content will be the content sent by LDP protocol.
+
 ## Add specific pages
 
 ### Client side with SF Web services API
