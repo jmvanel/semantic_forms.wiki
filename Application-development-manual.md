@@ -1,4 +1,28 @@
-<!-- Application-development-manual.md --standalone > Application-development-manual.html -->
+<!--
+gh-md-toc Application-development-manual.md
+vi Application-development-manual.md
+pandoc Application-development-manual.md --standalone > Application-development-manual.html
+-->
+
+Table of Contents
+=================
+
+   * [Customize generic application](#customize-generic-application)
+      * [The ingredients of the forms receipe](#the-ingredients-of-the-forms-receipe)
+      * [Create specific ontology](#create-specific-ontology)
+      * [Create specific form specification](#create-specific-form-specification)
+      * [Services specified by W3C recommandations: SPARQL, LDP](#services-specified-by-w3c-recommandations-sparql-ldp)
+      * [Add specific pages](#add-specific-pages)
+         * [Client side with SF Web services API](#client-side-with-sf-web-services-api)
+            * [The /form web service](#the-form-web-service)
+            * [The /form-data web service](#the-form-data-web-service)
+            * [The /create-data web service](#the-create-data-web-service)
+            * [The /create-html web service](#the-create-html-web-service)
+            * [JSON format returned by the services](#json-format-returned-by-the-services)
+            * [The /sparql-data web service](#the-sparql-data-web-service)
+            * [The /files web service](#the-files-web-service)
+         * [Using (X)HTML templates](#using-xhtml-templates)
+   * [Customizing the form generator](#customizing-the-form-generator)
 
 # Customize generic application
 

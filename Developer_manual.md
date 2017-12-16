@@ -1,4 +1,21 @@
-<!-- pandoc Developer_manual.md --standalone > Developer_manual.html -->
+<!--
+gh-md-toc Developer_manual.md
+pandoc Developer_manual.md --standalone > Developer_manual.html
+-->
+
+Table of Contents
+=================
+
+   * [Form generator](#form-generator)
+      * [Design](#design)
+      * [MVC, you said MVC ?](#mvc-you-said-mvc-)
+      * [API](#api)
+   * [RDF (SPARQL) cache](#rdf-sparql-cache)
+   * [User management](#user-management)
+   * [RDF based HTTP Controller/router](#rdf-based-http-controllerrouter)
+   * [Callbacks for HTTP events](#callbacks-for-http-events)
+   * [Goodies](#goodies)
+
 # Form generator
 ## Design
 There are 2 steps in form generation:

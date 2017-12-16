@@ -1,3 +1,16 @@
+<!--
+gh-md-toc Geolocalization-features.md
+pandoc Geolocalization-features.md --standalone > Geolocalization-features.html
+-->
+
+Table of Contents
+=================
+
+   * [Input data with GPS](#input-data-with-gps)
+   * [Computing path length](#computing-path-length)
+      * [Getting path length statistics](#getting-path-length-statistics)
+      * [Getting geographical maps](#getting-geographical-maps)
+
 # Input data with GPS
 When there are `geo:long` and / or `geo:lat` in a form, the values are filled in real time from GPS device.
 Example:

@@ -1,8 +1,36 @@
-<!-- pandoc User_manual.md --standalone >  User_manual.html -->
+<!--
+gh-md-toc User_manual.md
+vi User_manual.md
+pandoc User_manual.md --standalone > User_manual.html
+-->
 
 [Manuel utilisateur en Français](Manuel-utilisateur)
 
-## What is this? 
+Table of Contents
+=================
+
+   * [What is this?](#what-is-this)
+      * [Use, install](#use-install)
+      * [Possible usages](#possible-usages)
+      * [Authentication and accounts](#authentication-and-accounts)
+      * [Navigating](#navigating)
+      * [Loading semantic data](#loading-semantic-data)
+         * [The RDF cache within database](#the-rdf-cache-within-database)
+         * [Contents of the RDF database](#contents-of-the-rdf-database)
+      * [Search](#search)
+      * [Editing](#editing)
+         * [Editing existing data](#editing-existing-data)
+         * [Creating a new resource of some RDF type](#creating-a-new-resource-of-some-rdf-type)
+         * [Annotation of websites](#annotation-of-websites)
+      * [Inferences, you said inferences?](#inferences-you-said-inferences)
+   * [Special uses, tips and advice](#special-uses-tips-and-advice)
+      * [SF and Wiki](#sf-and-wiki)
+      * [Social Network: Discussions](#social-network-discussions)
+      * [Social Network: Communities, Targeted Views](#social-network-communities-targeted-views)
+
+<!-- Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc) -->
+
+# What is this? 
 Semantic_forms is both a generic semantic web navigation and annotation application,
 and a framework to build business applications centered on forms (input forms or read only).
 All data, and all data models (ontologies) leverage on W3C's semantic web recommendations:

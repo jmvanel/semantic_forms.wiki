@@ -1,3 +1,18 @@
+
+Table of Contents
+=================
+
+   * [Introduction](#introduction)
+      * [Convert CSV in RDF](#convert-csv-in-rdf)
+         * [Step 1: direct mappping](#step-1-direct-mappping)
+         * [Step 2: transform the graph by SPARQL](#step-2-transform-the-graph-by-sparql)
+         * [Step 3 (facultative) generate skeleton ontogy from instance](#step-3-facultative-generate-skeleton-ontogy-from-instance)
+         * [Step 4: dispatching triples to user-specific named graphs](#step-4-dispatching-triples-to-user-specific-named-graphs)
+      * [Convert XML in RDF](#convert-xml-in-rdf)
+         * [Step 1: XML to raw RDF (direct mapping)](#step-1-xml-to-raw-rdf-direct-mapping)
+         * [Step 2: raw RDF to meaningful RDF](#step-2-raw-rdf-to-meaningful-rdf)
+      * [Convert RDF in XML](#convert-rdf-in-xml)
+
 # Introduction
 My approach to semantization is to go as fast as possible to an RDF syntax, and then to treat it with RDF tools.
 For XML, I use Gloze which makes a generic translation of XML, then a rule base in N3 with Euler / Eye.
