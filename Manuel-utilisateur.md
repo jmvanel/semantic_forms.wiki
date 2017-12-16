@@ -1,13 +1,49 @@
-<!-- pandoc Manuel-utilisateur.md --standalone > Manuel-utilisateur.html -->
+<!--
+gh-md-toc Manuel-utilisateur.md
+vi Manuel-utilisateur.md
+pandoc Manuel-utilisateur.md --standalone > Manuel-utilisateur.html -->
 [User Manual in english](User_manual)
 
-## SF, qu'est ce que c'est? 
+Table des matières
+==================
+
+   * [SF, qu'est ce que c'est?](#sf-quest-ce-que-cest)
+      * [Utiliser, installer](#utiliser-installer)
+         * [Usages possibles](#usages-possibles)
+         * [La technologie sous-jacente](#la-technologie-sous-jacente)
+      * [Guide de Démarrage](#guide-de-démarrage)
+      * [Authentification et comptes](#authentification-et-comptes)
+      * [Naviguer](#naviguer)
+      * [Recherche textuelle](#recherche-textuelle)
+      * [Chargement de données sémantiques](#chargement-de-données-sémantiques)
+         * [Le cache RDF dans la base de données RDF](#le-cache-rdf-dans-la-base-de-données-rdf)
+         * [Contenu de la base de données RDF](#contenu-de-la-base-de-données-rdf)
+         * [Avertissement sur l'usage](#avertissement-sur-lusage)
+      * [Édition](#Édition)
+         * [Modification des données existantes](#modification-des-données-existantes)
+         * [Création d'une nouvelle ressource d'un certain type RDF](#création-dune-nouvelle-ressource-dun-certain-type-rdf)
+            * [Choix de la classe](#choix-de-la-classe)
+            * [Edition des formulaires](#edition-des-formulaires)
+            * [Annotation de sites web](#annotation-de-sites-web)
+      * [Graphe et diagrammes](#graphe-et-diagrammes)
+      * [Inférences, vous avez dit inférences?](#inférences-vous-avez-dit-inférences)
+   * [Usages spéciaux, trucs et conseils](#usages-spéciaux-trucs-et-conseils)
+      * [SF et Wiki](#sf-et-wiki)
+      * [Réseau social: discussions](#réseau-social-discussions)
+      * [Réseau social: communautés, vues ciblées](#réseau-social-communautés-vues-ciblées)
+      * [Trucs et astuces, FAQ](#trucs-et-astuces-faq)
+   * [Divers](#divers)
+      * [Outils](#outils)
+
+<!--Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc) -->
+
+
+# SF, qu'est ce que c'est? 
 `Semantic_forms` est une application générique à la fois de navigation du web sémantique et d'annotation,
 et un cadriciel (framework) pour construire des applications d'entreprise centrées sur les formulaires (entrée ou lecture seule).
 Ce manuel parle de l'application générique. Pour les autres aspects, voir [le Wiki](https://github.com/jmvanel/semantic_forms/wiki).
 
-Toutes les données et tous les modèles de données (ontologies) s'appuient sur les recommandations du Web sémantique du W3C:
-https://fr.wikipedia.org/wiki/Semantic_Web
+Toutes les données et tous les modèles de données (ontologies) s'appuient sur les recommandations du [Web sémantique](https://fr.wikipedia.org/wiki/Web_sémantique) du W3C:
 
 ## Utiliser, installer
 Un bac à sable est ici:
@@ -26,7 +62,12 @@ Les usages peuvent être personnels (via la distribution zip qui est une applica
 - gestionnaire de notes,
 - ...
 
-On peut créer son profil FOAF (pour l'héberger en statique ailleurs ou le visualiser dans l'application), naviguer sur le Web de données en gardant trace, ou tout type de gestion de données structurées.
+On peut créer son profil FOAF (pour l'héberger en statique ailleurs ou le visualiser dans l'application), naviguer sur le Web de données en gardant trace, ou gérer tout type de gestion de données structurées.
+
+Là où le Web Sémantique et SF brillent particulièrement, c'est pour créer des liens, liens RDF techniques, et **liens humains**.
+
+Pour les aspects réseau social avec SF , voir plus bas:
+[Réseau social: discussions](#r%C3%A9seau-social-discussions) .
 
 ### La technologie sous-jacente
 En ce qui concerne la mise en œuvre, `Semantic_forms` tire parti de Jena TDB, de Play! Framework, Scala et Banana-RDF.
@@ -37,6 +78,33 @@ Vous pouvez naviguer dans vos données RDF (Turtle, JSON-LD) chargées dans la b
 
 Le code et la façon de construire à partir de sources sont ici:
 https://github.com/jmvanel/semantic_forms/tree/master/scala/forms_play .
+
+## Guide de Démarrage
+
+Cette petite procédure est à utiliser si vous voulez créer du contenu dans l'application.
+Autrement, en mode consultation, vous pouvez naviguer dans le LOD à votre guise!
+Tout ceci est détaillé ci-dessous.
+
+Pour commencer concrètement, je vous invite à créer votre profil personnel sur 2 sites publics (mais peu connus) , soit:
+
+- sur ce site collaboratif (technologies Sémantiques, économie de la transition, biodiversité, permaculture, etc)
+   [https://semantic-forms.cc:9112](https://semantic-forms.cc:9112)
+- sur ce site de partage sur la nature au sens large, pour naturalistes, jardiniers, etc:
+   [https://semantic-forms.cc:1953](https://semantic-forms.cc:1953)
+
+Pour cela :
+
+- Créer un compte:
+    "login" en haut à droite
+    ( le nom d'utilisateur peut être un mail ou un nom simple comme pierre-dupond, jmvanel ,etc )
+    (à partir de là vous pouvez créer vos données)
+- Créer un profil personnel:
+    appuyer sur "Importer Afficher Créer",
+    appuyer sur "Créer" (à droite),
+    remplir le formulaire,
+    en particulier les centres d'intérêt (complétion en anglais), et les conpétences
+- Revendiquer ce profil de personne pour l'associer au compte (bouton "Claim" )
+
 
 ## Authentification et comptes
 Avant créer du contenu, il faut s'authentifier ou créer un compte avec un nom d'utilisateur et un mot de passe.
@@ -53,7 +121,7 @@ Le nom d'utilisateur *peut être* votre mail, précédé par mailto: , ce qui es
 
 ## Naviguer
 Essayez de glisser / déposer cet URI dans le champ "Afficher":
-http://dbpedia.org/resource/Bobby_Bland
+[http://dbpedia.org/resource/Bobby_Bland](http://dbpedia.org/resource/Bobby_Bland)
 
 Vous allez voir des paires propriété-valeur au sujet de ce chanteur, Bobby Bland.
 Cela constitue autant de triplets sujet-propriété-valeur, qui sont l'essence du Web Sémantique.
