@@ -2,12 +2,18 @@
 
 Welcome to the semantic_forms wiki!
 ====
+Using
+- (en) [[User manual|User_manual]]
+- (fr) [[Manuel utilisateur]]
 
-[[User manual|User_manual]] ; [[Manuel utilisateur]]
+Running
+- [Installation & settings of the generic application](https://github.com/jmvanel/semantic_forms/blob/master/doc/en/install.md)
+- [Application and database administration](https://github.com/jmvanel/semantic_forms/blob/master/doc/en/administration.md)
+- [Run from sources](https://github.com/jmvanel/semantic_forms/tree/master/scala/forms_play#play-framework-implementations)
 
-[Installation & settings of the generic application](https://github.com/jmvanel/semantic_forms/blob/master/doc/en/install.md) ; [Application and database administration](https://github.com/jmvanel/semantic_forms/blob/master/doc/en/administration.md)
-
-[[Application Developer manual|Application-development-manual]] ; [[Developer manual|Developer_manual]]
+Developping
+- [[Application Developer manual|Application-development-manual]]
+- [[Developer manual|Developer_manual]]
 
 ***
 
