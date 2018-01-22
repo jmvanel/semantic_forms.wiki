@@ -139,7 +139,8 @@ java -cp $JARS deductions.runtime.sparql_cache.algos.UserNamedGraphsDispatcherAp
 There are several methods:
 1. XML transform methods: XSLT or XQuery
 2. RDF transform methods: canonical (direct mapping) conversion in RDF, then SPARQL or other RDF technique
-3. JSON methods: 
+3. tabular methods: use RDF property URI's or Turtle terms as columns names in CSV, then convert in RDF with semantic_forms in command line, see [Semantize raw stuff](https://github.com/jmvanel/semantic_forms/blob/master/doc/en/administration.md#semantize-raw-stuff)
+4. JSON methods: 
   - use a specific a JSON-LD context to achieve the final result; caveat: JSON-LD 1.1 is young , and not all is implemented (like https://json-ld.org/spec/latest/json-ld/#nested-properties)
   - use JSON transform techniques, for example [Semantic Bus](https://github.com/assemblee-virtuelle/Semantic-Bus)
 
