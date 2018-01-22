@@ -9,6 +9,7 @@ Table of Contents
          * [Step 3 (facultative) generate skeleton ontogy from instance](#step-3-facultative-generate-skeleton-ontogy-from-instance)
          * [Step 4: dispatching triples to user-specific named graphs](#step-4-dispatching-triples-to-user-specific-named-graphs)
       * [Convert XML in RDF](#convert-xml-in-rdf)
+         * [Different methods](#different-methods)
          * [Step 1: XML to raw RDF (direct mapping)](#step-1-xml-to-raw-rdf-direct-mapping)
          * [Step 2: raw RDF to meaningful RDF](#step-2-raw-rdf-to-meaningful-rdf)
       * [Convert RDF in XML](#convert-rdf-in-xml)
@@ -133,6 +134,20 @@ java -cp $JARS deductions.runtime.sparql_cache.algos.UserNamedGraphsDispatcherAp
 ```
 
 ## Convert XML in RDF
+
+### Different methods
+There are several methods:
+1. XML transform methods: XSLT or XQuery
+2. RDF transform methods: canonical (direct mapping) conversion in RDF, then SPARQL or other RDF technique
+3. JSON methods: 
+  - use a specific a JSON-LD context to achieve the final result; caveat: JSON-LD 1.1 is young , and not all is implemented (like https://json-ld.org/spec/latest/json-ld/#nested-properties)
+  - use JSON transform techniques, for example [Semantic Bus](https://github.com/assemblee-virtuelle/Semantic-Bus)
+
+An example of method 1: 
+https://framagit.org/Scrutari/RDFexport/blob/master/scrutari-to-rdf.xslt
+
+Below details on method 2.
+
 ### Step 1: XML to raw RDF (direct mapping)
 Prerequisite : have installed Gloze source in ~/src/Gloze .
 
