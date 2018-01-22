@@ -149,6 +149,9 @@ https://framagit.org/Scrutari/RDFexport/blob/master/scrutari-to-rdf.xslt
 
 Below details on method 2.
 
+For 3 (CSV), there is a useful site, but it's limited to SKOS:
+http://labs.sparna.fr/skos-play/convert
+
 ### Step 1: XML to raw RDF (direct mapping)
 Prerequisite : have installed Gloze source in ~/src/Gloze .
 
