@@ -3,6 +3,7 @@ Table of Contents
 =================
 
    * [Introduction](#introduction)
+      * [Different methods](#different-methods)
       * [Convert CSV in RDF](#convert-csv-in-rdf)
          * [Step 1: direct mappping](#step-1-direct-mappping)
          * [Step 2: transform the graph by SPARQL](#step-2-transform-the-graph-by-sparql)
@@ -17,6 +18,23 @@ Table of Contents
 # Introduction
 My approach to semantization is to go as fast as possible to an RDF syntax, and then to treat it with RDF tools.
 For XML, I use Gloze which makes a generic translation of XML, then a rule base in N3 with Euler / Eye.
+
+## Different methods
+There are several methods:
+1. XML transform methods: XSLT or XQuery
+2. RDF transform methods: canonical (direct mapping) conversion in RDF, then SPARQL or other RDF technique
+3. tabular methods: use RDF property URI's or Turtle terms as columns names in CSV, then convert in RDF with `semantic_forms` in command line, see [Semantize raw stuff](https://github.com/jmvanel/semantic_forms/blob/master/doc/en/administration.md#semantize-raw-stuff)
+4. JSON methods: 
+  - use a specific a JSON-LD context to achieve the final result; caveat: JSON-LD 1.1 is young , and not all is implemented (like https://json-ld.org/spec/latest/json-ld/#nested-properties)
+  - use JSON transform techniques, for example [Semantic Bus](https://github.com/assemblee-virtuelle/Semantic-Bus)
+
+An example of method 1: 
+https://framagit.org/Scrutari/RDFexport/blob/master/scrutari-to-rdf.xslt
+
+Below details on method 2.
+
+For 3 (CSV), there is a useful site, but it's limited to SKOS:
+http://labs.sparna.fr/skos-play/convert
 
 ## Convert CSV in RDF
 The CSV file can be conveniently obtained via LibreOffice.
@@ -134,23 +152,6 @@ java -cp $JARS deductions.runtime.sparql_cache.algos.UserNamedGraphsDispatcherAp
 ```
 
 ## Convert XML in RDF
-
-### Different methods
-There are several methods:
-1. XML transform methods: XSLT or XQuery
-2. RDF transform methods: canonical (direct mapping) conversion in RDF, then SPARQL or other RDF technique
-3. tabular methods: use RDF property URI's or Turtle terms as columns names in CSV, then convert in RDF with semantic_forms in command line, see [Semantize raw stuff](https://github.com/jmvanel/semantic_forms/blob/master/doc/en/administration.md#semantize-raw-stuff)
-4. JSON methods: 
-  - use a specific a JSON-LD context to achieve the final result; caveat: JSON-LD 1.1 is young , and not all is implemented (like https://json-ld.org/spec/latest/json-ld/#nested-properties)
-  - use JSON transform techniques, for example [Semantic Bus](https://github.com/assemblee-virtuelle/Semantic-Bus)
-
-An example of method 1: 
-https://framagit.org/Scrutari/RDFexport/blob/master/scrutari-to-rdf.xslt
-
-Below details on method 2.
-
-For 3 (CSV), there is a useful site, but it's limited to SKOS:
-http://labs.sparna.fr/skos-play/convert
 
 ### Step 1: XML to raw RDF (direct mapping)
 Prerequisite : have installed Gloze source in ~/src/Gloze .
