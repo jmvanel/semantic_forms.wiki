@@ -23,6 +23,11 @@ Table of Contents
             * [The /files web service](#the-files-web-service)
          * [Using (X)HTML templates](#using-xhtml-templates)
    * [Customizing the form generator](#customizing-the-form-generator)
+   * [Other services](#other-services)
+      * [SPARQL 1.1 Graph Store HTTP Protocol](#sparql-1.1-graph-store-http-protocol)
+      * [LDP protocol](#ldp-protocol)
+      * [Lookup protocol](#lookup-protocol)
+
 
 # Customize generic application
 
@@ -317,4 +322,34 @@ https://github.com/jmvanel/semantic_forms/blob/master/scala/forms/src/main/scala
 
 # Customizing the form generator
 Look at the code in the package deductions.runtime.html .
+
+# Other services
+
+## SPARQL 1.1 Graph Store HTTP Protocol
+
+When you can, in your client application, generate RDF string content, the simplest way to store it in SF is the
+[SPARQL 1.1 Graph Store HTTP Protocol](https://www.w3.org/TR/2013/REC-sparql11-http-rdf-update-20130321/#http-post) with POST and PUT.
+The GET portion of the Graph Store HTTP Protocol is not implemented, but a SPARQL query allows you to do it:
+
+     CONSTRUCT {? S? P? O} WHERE {GRAPH <graph_uri> {? S? P? O}}
+
+
+The services are on relative URI's : /load, /sparql.
+For load, the URL prefix is `/load?graph=` , and here is an example for loading a given TTL file to given load service in given graph (of user "bbb") :
+
+[forms_play/dist/scripts/load_wget.sh](https://github.com/jmvanel/semantic_forms/tree/master/scala/forms_play/dist/scripts/load_wget.sh) \\
+```shell
+    ~/Documents/node69.csv.ttl http://localhost:9000/load user:bbb
+```
+
+## LDP protocol
+
+There is also the W3C's LDP protocol with POST, PUT, GET that does as much and more than the Graph Store HTTP Protocol. The "plus" part is not implemented in SF (like listing a container).
+Let's say that the Graph Store HTTP Protocol sticks more to how SF works.
+
+## Lookup protocol
+
+/lookup uses the same HTTP API as [dbPedia lookup](https://github.com/dbpedia/lookup), but for a completion in the browser language, and by class (typically foaf:Person and foaf:Organization).
+
+If one loads dbPedia data in SF (see how-to here: [mirroring dbPedia](https://github.com/jmvanel/semantic_forms/blob/master/doc/en/administration.md#populating-with-dbpedia-mirroring-dbpedia) ), it is possible to obtain a Lookup service compatible with original dbPedia lookup.
 
