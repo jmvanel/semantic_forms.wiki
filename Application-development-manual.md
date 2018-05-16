@@ -1,17 +1,19 @@
 <!--
-gh-md-toc Application-development-manual.md
 vi Application-development-manual.md
+gh-md-toc --insert Application-development-manual.md
 pandoc Application-development-manual.md --standalone > Application-development-manual.html
 -->
 
 Table of Contents
 =================
 
+<!--ts-->
+   * [Table of Contents](#table-of-contents)
    * [Customize generic application](#customize-generic-application)
       * [The ingredients of the forms receipe](#the-ingredients-of-the-forms-receipe)
       * [Create specific ontology](#create-specific-ontology)
       * [Create specific form specification](#create-specific-form-specification)
-      * [Services specified by W3C recommandations: SPARQL, LDP](#services-specified-by-w3c-recommandations-sparql-ldp)
+      * [Services specified by W3C recommandations: LOD, SPARQL, LDP](#services-specified-by-w3c-recommandations-lod-sparql-ldp)
       * [Add specific pages](#add-specific-pages)
          * [Client side with SF Web services API](#client-side-with-sf-web-services-api)
             * [The /form web service](#the-form-web-service)
@@ -24,9 +26,14 @@ Table of Contents
          * [Using (X)HTML templates](#using-xhtml-templates)
    * [Customizing the form generator](#customizing-the-form-generator)
    * [Other services](#other-services)
-      * [SPARQL 1.1 Graph Store HTTP Protocol](#sparql-1.1-graph-store-http-protocol)
+      * [SPARQL 1.1 Graph Store HTTP Protocol](#sparql-11-graph-store-http-protocol)
       * [LDP protocol](#ldp-protocol)
       * [Lookup protocol](#lookup-protocol)
+
+<!-- Added by: jmv, at: 2018-05-16T10:04+02:00 -->
+
+<!--te-->
+
 
 
 # Customize generic application
@@ -121,24 +128,31 @@ We don't have yet the ability within `semantic_forms` to create or edit a form s
 However, there is a useful utility that writes a *skeleton of a form specification* from a given OWL class:
 [FormSpecificationsFromVocabApp](https://github.com/jmvanel/semantic_forms/blob/master/scala/forms/src/main/scala/deductions/runtime/abstract_syntax/FormSpecificationsFromVocab.scala)
 
-## Services specified by W3C recommandations: SPARQL, LDP
-There are the services specified by the SPARQL protocol W3C recommandation:
+## Services specified by W3C recommandations: LOD, SPARQL, LDP
+
+Live hosted URI's, eg. [http://semantic-forms.cc:9112/ldp/semantic_forms](http://semantic-forms.cc:9112/ldp/semantic_forms), 
+return RDF, one of the 3 syntaxes according to the HTTP header "Accept".
+This is called **[content negotiation](https://en.wikipedia.org/wiki/Content_negotiation)**.
+There is also the service `/download` which does the same thing but via a parameter "syntax" in the URL; see in a /display web page the links: *Data export: Triplets Turtle - Triples JSON-LD - Triplets RDF / XML* .
+
+Here are the services specified by the SPARQL protocol W3C recommandation:
 
 - `/sparql`
 - `/update`
 - `/load`
 
-There is a partial implementation of LDP (Linked Data Platform); the service is at '/ldp' .
-It reacts to GET, POST and PUT HTTP requests.
+There is a partial implementation of **LDP** (Linked Data Platform); the service is at '/ldp' .
+It reacts to GET, POST, PUT and OPTIONS HTTP requests.
 The prefix '/ldp/' is also used for URI's created by `/create` forms.
 
 Notable differences from the W3C recommandation:
 
-- the listing of containers is not implemented
 - when PUTting or POSTing to relative URI `/a/b/my.ttl` , the container  `/a/b/` does not have to be created in advance
 - storing non-RDF data (e.g. images) is not implemented
 
-The correspondance between the SPARQL database and the LDP services is thus: when PUTting or POSTing to relative URI `/a/b/my.ttl` , the corresponding absolute URI will become a graph in SPARQL database, whose content will be the content sent by LDP protocol.
+LDP is a copious specification, and only the fundamental features are implemeted at the moment. The official test suite is used to track implemeted features.
+
+The correspondance between the SPARQL database and the LDP services is thus: when PUTting or POSTing to relative URI `/a/b/my.ttl`, the corresponding absolute URI will become a graph in SPARQL database, whose content will be the content sent by LDP protocol.
 
 ## Add specific pages
 
@@ -325,7 +339,7 @@ Look at the code in the package deductions.runtime.html .
 
 # Other services
 
-## SPARQL 1.1 Graph Store HTTP Protocol
+## SPARQL 1.1 Graph Store HTTP Protocol
 
 When you can, in your client application, generate RDF string content, the simplest way to store it in SF is the
 [SPARQL 1.1 Graph Store HTTP Protocol](https://www.w3.org/TR/2013/REC-sparql11-http-rdf-update-20130321/#http-post) with POST and PUT.
