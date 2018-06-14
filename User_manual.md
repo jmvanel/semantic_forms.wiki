@@ -1,14 +1,15 @@
 <!--
-gh-md-toc User_manual.md
-vi User_manual.md
+gh-md-toc --insert  User_manual.md
 pandoc User_manual.md --standalone > User_manual.html
 -->
 
-[Manuel utilisateur en Français](Manuel-utilisateur)
+User Manual - semantic\_forms
+===========
 
-Table of Contents
-=================
+**Table of Contents**
 
+<!--ts-->
+   * [User Manual - semantic_forms](#user-manual---semantic_forms)
    * [What is this?](#what-is-this)
       * [Use, install](#use-install)
       * [Possible usages](#possible-usages)
@@ -24,16 +25,24 @@ Table of Contents
          * [Annotation of websites](#annotation-of-websites)
       * [Inferences, you said inferences?](#inferences-you-said-inferences)
    * [Special uses, tips and advice](#special-uses-tips-and-advice)
-      * [SF and Wiki](#sf-and-wiki)
+      * [Wiki aspect](#wiki-aspect)
       * [Social Network: Discussions](#social-network-discussions)
       * [Social Network: Communities, Targeted Views](#social-network-communities-targeted-views)
+      * [Customized history views](#customized-history-views)
+      * [Manage favorite Web pages](#manage-favorite-web-pages)
+      * [Content Management System (CMS) aspect](#content-management-system-cms-aspect)
+   * [Future work](#future-work)
 
-<!-- Created by [gh-md-toc](https://github.com/ekalinin/github-markdown-toc) -->
+<!-- Added by: jmv, at: 2018-06-14T12:18+02:00 -->
+
+<!--te-->
+
+[Manuel utilisateur en Français](./Manuel-utilisateur)
 
 # What is this? 
 Semantic_forms is both a generic semantic web navigation and annotation application,
 and a framework to build business applications centered on forms (input forms or read only).
-All data, and all data models (ontologies) leverage on W3C's semantic web recommendations:
+All data, and all data models (ontologies) leverage on W3C's Semantic Web recommendations:
 https://en.wikipedia.org/wiki/Semantic_Web
 
 Regarding the implementation, Semantic_forms leverages on Jena TDB, the Play! Framework, Scala and Banana-RDF.
@@ -170,17 +179,17 @@ There is thus a functionality of type Diigo, but with the vast thesaurus of Wiki
 `semantic_forms` does not make a posteriori inference on the SPARQL database.
 For example, when creating a `foaf:Person`,` semantic_forms` will not add a triple to say that this `foaf:Person` is also a` foaf:Agent` (which is true).
 The only inferences are those applied in edit mode of a form, in order to propose properties in accordance with the requested class (in creation mode) or the exsting type classes (in re-edition mode).
-See in [Editing forms] (# edition-des-formes) the inferences made when generating forms.
+See in [Editing forms](#editing-forms) the inferences made when generating forms.
 
 **NOTE**
-Some SPARQL databases, such as BlazeGraph, automatically make [simple inferences (RDFS +)] (https://wiki.blazegraph.com/wiki/index.php/InferenceAndTruthMaintenance).
+Some SPARQL databases, such as BlazeGraph, automatically make [simple inferences (RDFS +)](https://wiki.blazegraph.com/wiki/index.php/InferenceAndTruthMaintenance).
 Jena TDB, the SPARQL database of `semantic_forms` does not do it.
 
 # Special uses, tips and advice
-## SF and Wiki
+## Wiki aspect
 
-As explained in [Editing forms](#editing), it is possible to enter any string for an RDF link (transformed into a URL with the prefix of the server followed by / ldp /).
-Subsequently, we can complete this semantic URL by clicking on it, as in a Wiki. But here it is a Wiki based on an RDF semantic network.
+As explained in [Editing forms](#editing), it is possible to enter any string for an RDF link (transformed into a URL with the prefix of the server followed by `/ldp/` ).
+Subsequently, we can complete this semantic URL by clicking on it, as in a Wiki. But here it is a Wiki based on an RDF semantic network, and the entries are typed by a class URL, with the input form generated from the class.
 
 ## Social Network: Discussions
 The sioc:Post and sioc:Thread classes allow you to enter posts and threads.
@@ -194,7 +203,9 @@ If you just want to punctually claim a correction somewhere, just press the "+" 
 
 A major barrier to extended use of `semantic_forms` is that we risk being invaded by things that do not interest us. We need an analogue of the Facebook home page.
 You need to be able to conveniently display multiple communities in SF. We are in open data, so the display criterion is not necessarily "my friends" like on Facebook.
-We would like to have a concept-centered view, which shows what happened recently on that. Thanks to the `/history?uri=` feature, that's exactly what we can do. The button with the image ![http://semantic-forms.cc:9112/assets/images/radial_layout.png](radial_layout) launches exactly that. Precisely it shows the URI's reached from there by RDF paths of length <= 2, sorted in the historical order.
+We would like to have a concept-centered view, which shows what happened recently on that. Thanks to the `/history?uri=` feature, that's exactly what we can do. The button with the image
+![radial_layout](http://semantic-forms.cc:9112/assets/images/radial_layout.png)
+ launches exactly that. Precisely it shows the URI's reached from there by RDF paths of length <= 2, sorted in the historical order.
 This can be seen as a way of making explicit communities of interest. We can focus on any URI: an entry from Wikipedia / dbPedia, a project, a person, etc.
 Examples: During the biodiversity day at ISWC, a "biodiversity" community was launched:
 [/history?uri=http://dbpedia.org/resource/Biodiversity](http://semantic-forms.cc:9112/history?uri=http%3A%2F%2Fdbpedia.org%2Fresource%2FBiodiversity)
@@ -222,7 +233,23 @@ To display a dashboard centered on something, Jazz for example:
 - either we take out everything that is at a distance <= 2, in chronological order
 [/history?uri=http://dbpedia.org/resource/Jazz](http://semantic-forms.cc:9112/history?uri=http%3A%2F%2Fdbpedia.org%2Fresource%2FJazz)
 
-**Future work**
+## Customized history views
+We can be even more flexible, and use a SPARQL query to filter what we want to see. In /history currently, we can display in reverse chonological order a SPARQL query's results.
 
-We can be even more flexible, and potentially use a SPARQL query to filter what we want to see. Then, as in / history currently, we would display in reverse chonological order.
-One would also need to manage his favorite homepages.
+## Manage favorite Web pages
+One needs to manage his favorite homepages. There is no special UI help for this, but it can be done by creating a sioc:Post, an adding to it the favorite URL's through property rdfs:seeAlso .
+
+
+## CMS (Content Management System) aspect
+
+Using the HTML Wysiwyg editor (Summernote), it is possible to enter rich HTML (including images, links, etc) into any text field (except rdfs:label).
+The recommended practice is to create a sioc:Post entry, and create HTML in sioc:content property.
+See [blog posts examples in main SF site](http://semantic-forms.cc:9112/search?q=&clas=sioc%3APost).
+
+Moreover, it is possible to include links to SPARQL queries results, geographical maps, custom history views, etc, thus creating content linked to data without writing source code. However some knowledge of SPARQL query language is useful. One can create and test these SPARQL bases views in /tools page (link at bottom left).  
+See [UI for Application developer](./Application-development-manual.html#ui-for-application-developer)
+
+# Future work
+
+See [gibhub issues](https://github.com/jmvanel/semantic_forms/issues)
+

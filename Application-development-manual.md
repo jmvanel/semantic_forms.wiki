@@ -15,6 +15,7 @@ Table of Contents
       * [Create specific form specification](#create-specific-form-specification)
       * [Services specified by W3C recommandations: LOD, SPARQL, LDP](#services-specified-by-w3c-recommandations-lod-sparql-ldp)
       * [Add specific pages](#add-specific-pages)
+         * [UI for Application developer](#ui-for-application-developer)
          * [Client side with SF Web services API](#client-side-with-sf-web-services-api)
             * [The /form web service](#the-form-web-service)
             * [The /form-data web service](#the-form-data-web-service)
@@ -30,7 +31,7 @@ Table of Contents
       * [LDP protocol](#ldp-protocol)
       * [Lookup protocol](#lookup-protocol)
 
-<!-- Added by: jmv, at: 2018-05-16T10:04+02:00 -->
+<!-- Added by: jmv, at: 2018-06-14T12:29+02:00 -->
 
 <!--te-->
 
@@ -156,11 +157,33 @@ The correspondance between the SPARQL database and the LDP services is thus: whe
 
 ## Add specific pages
 
+### UI for Application developer
+
+The /tools page has a link at bottom left.  
+
+This page is an RDF views and queries testing tool, since you can launch different tools on the same graph via a SPARQL query.
+
+For a SPARQL construct query, these views are available:
+- plain Turtle
+- geographical map,
+- table
+
+For a SPARQL SELECT query, these views are available:
+- plain table
+- history 
+
+Once your view is tested, you can add a link to it in a Web page created in SF itself through the HTML editor.
+
+This page is also a real RDF visual tools comparison laboratory, since you can launch different tools on the SPARQL seerver:
+- YasGUI
+- Sparklis,
+- SPARQL surveyor
+
 ### Client side with SF Web services API
 It is possible to create applications from the zip release, by calling web services from JavaScript, so without recompiling the Play! application.
 Several services are used for this:
 
-- `/form` ,
+- `/form`,
 - `/form-data`
 - `/create-data`,
 - `/sparql-data`, and
