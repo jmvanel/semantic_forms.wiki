@@ -14,6 +14,9 @@ Table of Contents
       * [Create specific ontology](#create-specific-ontology)
       * [Create specific form specification](#create-specific-form-specification)
       * [Services specified by W3C recommandations: LOD, SPARQL, LDP](#services-specified-by-w3c-recommandations-lod-sparql-ldp)
+         * [LOD (Linked Open Data)](#lod-linked-open-data)
+         * [SPARQL](#sparql)
+         * [LDP (Linked Data Platform)](#ldp-linked-data-platform)
       * [Add specific pages](#add-specific-pages)
          * [UI for Application developer](#ui-for-application-developer)
          * [Client side with SF Web services API](#client-side-with-sf-web-services-api)
@@ -31,7 +34,7 @@ Table of Contents
       * [LDP protocol](#ldp-protocol)
       * [Lookup protocol](#lookup-protocol)
 
-<!-- Added by: jmv, at: 2018-06-14T12:29+02:00 -->
+<!-- Added by: jmv, at: 2018-08-15T15:43+02:00 -->
 
 <!--te-->
 
@@ -131,16 +134,28 @@ However, there is a useful utility that writes a *skeleton of a form specificati
 
 ## Services specified by W3C recommandations: LOD, SPARQL, LDP
 
+### LOD (Linked Open Data)
+
+This is the vintage, and ever valid,  RDF service.
 Live hosted URI's, eg. [http://semantic-forms.cc:9112/ldp/semantic_forms](http://semantic-forms.cc:9112/ldp/semantic_forms), 
 return RDF, one of the 3 syntaxes according to the HTTP header "Accept".
 This is called **[content negotiation](https://en.wikipedia.org/wiki/Content_negotiation)**.
 There is also the service `/download` which does the same thing but via a parameter "syntax" in the URL; see in a /display web page the links: *Data export: Triplets Turtle - Triples JSON-LD - Triplets RDF / XML* .
 
-Here are the services specified by the SPARQL protocol W3C recommandation:
+### SPARQL
 
-- `/sparql`
-- `/update`
-- `/load`
+Here are the services specified by the SPARQL protocol W3C recommandations:
+
+- `/sparql` : SPARQL query
+- `/update` : SPARQL update
+- `/load`   : SPARQL 1.1 Graph Store ( see [below](#sparql-11-graph-store-http-protocol) )
+
+To run `/update` , you must be logged in as a user, just like when you do `/edit` .
+
+This user can be any one. There is a script that does everything: connection + `/update` :
+`rupdate.sh` in https://github.com/jmvanel/semantic_forms/tree/master/scala/forms_play/dist/script . There is also a Python script rupdate.py .
+
+### LDP (Linked Data Platform)
 
 There is a partial implementation of **LDP** (Linked Data Platform); the service is at '/ldp' .
 It reacts to GET, POST, PUT and OPTIONS HTTP requests.
