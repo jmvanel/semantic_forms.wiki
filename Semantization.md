@@ -40,24 +40,47 @@ http://labs.sparna.fr/skos-play/convert
 The CSV file can be conveniently obtained via LibreOffice.
 
 ### Step 1: direct mappping
-A typîcal 1st part of the data mill (direct mappping):
+A typical first part of the data mill (direct mappping):
 ```shell
 java -cp $JARS deductions.runtime.connectors.CSVImporterApp  \
   "/home/jmv/data/Voisins sur site.csv" \
   urn:gv/contacts \
-  ~/data/adding-details-each_row.ttl
+  ~/data/adding-details-each_row.ttl \
+  ,
 ```
 
-The 3 arguments are:
+The arguments are:
 - input CSV file or URL (with header row)
 - base URL for the rows,
 - URL or File ( in Turtle ) for adding details to each row
+- separator
 
-It leverages on the column to URI mappings in CSVImporter.scala . The file adding-details-each_row.ttl contains : 
+It leverages on the column to URI mappings obtained from the first row.
+The first row must consist of property URI's (or abbreviated Turtle URI's with well known prefixes).
+Here is a typical example of an RDF CSV file (nature field trips):
+```csv
+dbo:startDate, rdfs:label, dct:subject, schema:performer, schema:departureStation, nature:returnStation,,,,,
+D 31 mars 2019, Forêt de Nanteau-Poloigny, Lichénologie, G. Carlier, départ Paris-Gare de Lyon à 8h16 pour Bagneaux-sur-Loing 9h23, retour de Bagneaux à 17h30 + ANVL + CNCE,,,,,
+D 14 avril 2019, Forêt de Fontainebleau, mycologie et botanique, JP CHABRIER et A LAURON, Paris Gare de Lyon 8h16 pour Montigny-sur-Loing 9h04, retour de Tomery 18h58 + CNCE + ANVL + SMF,,,,,
+
+```
+When a column header is not a URI, the tools creates one with the given prefix and the header.
+
+The file `adding-details-each_row.ttl` contains in this example:
+```turtle
+PREFIX schema: <http://schema.org/>
+<any:ROW> a schema:Event .
+<any:ROW> <http://purl.org/NET/c4dm/event.owl#agent> <http://naturalistes.chez.com/> .
+```
+
+Or, in another example:
 ```turtle
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 <any:ROW> a foaf:Organization .
 ```
+
+When a cell in tabular data looks like an URI or abbreviated Turtle URI's with well known prefixes, it is expanded.
+
 A sample produced by this step is:
 ```turtle
 <urn:gv/contacts/row/117>
