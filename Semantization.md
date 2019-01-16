@@ -7,7 +7,7 @@ Table of Contents
       * [Convert CSV in RDF](#convert-csv-in-rdf)
          * [Step 1: direct mappping](#step-1-direct-mappping)
          * [Step 2: transform the graph by SPARQL](#step-2-transform-the-graph-by-sparql)
-         * [Step 3 (facultative) generate skeleton ontogy from instance](#step-3-facultative-generate-skeleton-ontogy-from-instance)
+         * [Step 3 (facultative) generate skeleton ontology from instance](#step-3-facultative-generate-skeleton-ontology-from-instance)
          * [Step 4: dispatching triples to user-specific named graphs](#step-4-dispatching-triples-to-user-specific-named-graphs)
       * [Convert XML in RDF](#convert-xml-in-rdf)
          * [Different methods](#different-methods)
@@ -158,7 +158,7 @@ java -cp $JARS tdb.tdbupdate --loc=TDB \
      --update=~/src/assemblee-virtuelle.github.io/grands-voisins-v2/split-person-orga.rq
 ```
 
-### Step 3 (facultative) generate skeleton ontogy from instance
+### Step 3 (facultative) generate skeleton ontology from instance
 
 Using Euler / Eye rule engine for Trutle and N3 rule language:
 ```shell
