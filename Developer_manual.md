@@ -15,6 +15,7 @@ Table of Contents
    * [RDF based HTTP Controller/router](#rdf-based-http-controllerrouter)
    * [Callbacks for HTTP events](#callbacks-for-http-events)
    * [Goodies](#goodies)
+   * [Update dependencies](#Update-dependencies)
 
 # Form generator
 ## Design
@@ -97,3 +98,19 @@ The callbacks are called for service `/save` . The implementations are:
 
 # Goodies
 CSV importer, ...
+
+# Update dependencies
+
+Here is a list of dependencies frequently updated. This shows the file (in `semantic_forms/scala`), and the relevant line:
+
+<pre>
+build.sbt
+  scalaVersion in ThisBuild := "2.12.8"
+project/build.properties
+  sbt.version=1.2.8
+project/plugins.sbt
+  addSbtPlugin("com.typesafe.play" % "sbt-plugin" % "2.6.20")
+project/Common.scala
+  val jenaVersion =  "3.9.0"
+</pre>
+
