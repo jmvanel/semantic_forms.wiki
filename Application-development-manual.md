@@ -386,13 +386,28 @@ The GET portion of the Graph Store HTTP Protocol is not implemented, but a SPARQ
      CONSTRUCT {? S? P? O} WHERE {GRAPH <graph_uri> {? S? P? O}}
 
 
-The services are on relative URI's : /load, /sparql.
-For load, the URL prefix is `/load?graph=` , and here is an example for loading a given TTL file to given load service in given graph (of user "bbb") :
+The services are on relative URI's : `/load`, `/sparql` .
+For load, the URL prefix is `/load?graph=` , and  
+[forms_play/dist/scripts/rload_wget.sh](https://github.com/jmvanel/semantic_forms/tree/master/scala/forms_play/dist/scripts/rload_wget.sh) is an example script for loading a given TTL file to given load service in given graph (of user "bbb"). Here is an example of calling the script:
 
-[forms_play/dist/scripts/load_wget.sh](https://github.com/jmvanel/semantic_forms/tree/master/scala/forms_play/dist/scripts/load_wget.sh) \\
 ```shell
+rload_wget.sh \
     ~/Documents/node69.csv.ttl http://localhost:9000/load user:bbb
 ```
+
+**The `/load-uri` service**
+
+There is also the convenient `/load-uri` service that loads content of given URI String into TDB in graph of same name.
+It can be used in shell scripts to load a bunch of URI's , e.g. : 
+https://github.com/GrottoCenter/Karstlink-ontology/blob/master/scripts/load-grotto-entrances.sh
+
+It is also used by the Scala script [SPARQLquery2SFcacheApp](https://github.com/jmvanel/semantic_forms/blob/master/scala/clients/src/main/scala/deductions/runtime/clients/SPARQLquery2SFcacheApp.scala#L5), which, 
+from a SPARQL query to another endpoint,
+  loads URI's returned by the query into SF;
+  in the end it is like if a user had pasted all those URI's
+  and clicked on "Display".
+  It amounts to make linked copies of all these semantic URI's into SF .
+
 
 ## LDP protocol
 
