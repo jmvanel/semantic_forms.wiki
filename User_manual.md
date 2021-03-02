@@ -31,6 +31,7 @@ User Manual - semantic\_forms
       * [Customized history views](#customized-history-views)
       * [Manage favorite Web pages](#manage-favorite-web-pages)
       * [Content Management System (CMS) aspect](#content-management-system-cms-aspect)
+      * [SPARQL queries](#sparql-queries)
    * [Future work](#future-work)
 
 <!-- Added by: jmv, at: 2018-06-14T12:18+02:00 -->
