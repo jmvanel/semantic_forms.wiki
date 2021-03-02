@@ -178,7 +178,7 @@ There is thus a functionality of type Diigo, but with the vast thesaurus of Wiki
 ## Inferences, you said inferences?
 `semantic_forms` does not make a posteriori inference on the SPARQL database.
 For example, when creating a `foaf:Person`,` semantic_forms` will not add a triple to say that this `foaf:Person` is also a` foaf:Agent` (which is true).
-The only inferences are those applied in edit mode of a form, in order to propose properties in accordance with the requested class (in creation mode) or the exsting type classes (in re-edition mode).
+The only inferences are those applied in edit mode of a form, in order to propose properties in accordance with the requested class (in creation mode) or the existing type classes (in re-edition mode).
 See in [Editing forms](#editing-forms) the inferences made when generating forms.
 
 **NOTE**
@@ -249,6 +249,35 @@ See [blog posts examples in main SF site](http://semantic-forms.cc:9112/search?q
 Moreover, it is possible to include links to SPARQL queries results, geographical maps, custom history views, etc, thus creating content linked to data without writing source code. However some knowledge of SPARQL query language is useful. One can create and test these SPARQL bases views in /tools page (link at bottom left).  
 See [UI for Application developer](./Application-development-manual.html#ui-for-application-developer)
 
+## SPARQL Queries
+[SPARQL](https://en.wikipedia.org/wiki/SPARQL) is a mature and well documented query language, having features from Turtle, N3 and SQL.
+In several places in SF, you can get the SPARQL corresponding to current view, modify it in SPARQL editor page, and get back to previous view, or even choose another view for the same query. Then a link to the customized query + view can be pasted to a `sioc:Post` in HTML .
+You can also use generic SPARQL editor YasGui, linked in `/tools` page.
+As an example, here is a list of persons connected somehow to an Organization:
+```sparql
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+CONSTRUCT WHERE {
+  ?p a foaf:Person .
+  ?p ?relation ?org .
+  ?org a foaf:Organization .
+} LIMIT 100
+```
+To run this query, one must check "unionDefaultGraph" to take care of the fact that each triple can be in a different named graph ( see [Contents of the RDF database](#contents-of-the-rdf-database) ).
+
+Otherwise, the same query must be more complex:
+```sparql
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+CONSTRUCT {
+  ?p a foaf:Person .
+  ?p ?relation ?org .
+  ?org a foaf:Organization .
+}
+WHERE {
+  GRAPH ?g  { ?p a foaf:Person . }
+  GRAPH ?g1 { ?p ?relation ?org . }
+  GRAPH ?g2 { ?org a foaf:Organization . }
+} LIMIT 100
+```
 # Future work
 
 See [gibhub issues](https://github.com/jmvanel/semantic_forms/issues)
