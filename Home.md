@@ -5,6 +5,7 @@ Welcome to the semantic_forms wiki!
 Using
 - (en) [[User manual|User_manual]]
 - (fr) [[Manuel utilisateur]]
+- [[Power User]]
 
 Running
 - [Installation & settings of the generic application](https://github.com/jmvanel/semantic_forms/blob/master/doc/en/install.md)
